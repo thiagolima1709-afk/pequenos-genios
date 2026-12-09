@@ -33,16 +33,61 @@ App educativo para crianças de **4 a 8 anos**. Funciona no navegador do celular
 
 O ícone foi gerado a partir de `../pequenos-genios-produto/icone.html`.
 
-## Como colocar no ar
-O app não precisa de servidor próprio. Basta hospedar os arquivos desta pasta, do mesmo jeito que o Lumi Foco:
-- **GitHub Pages:** crie um repositório `pequenos-genios` e envie os arquivos. O endereço fica parecido com `https://SEU-USUARIO.github.io/pequenos-genios/`.
-- **Ou Netlify:** em app.netlify.com/drop, arraste esta pasta.
+## Endereço do app
+**https://thiagolima1709-afk.github.io/pequenos-genios/**
 
-## Como vender na Greenn
-1. Crie o produto na Greenn com o preço de **R$ 49,90** em pagamento único.
-2. Coloque o endereço do app na entrega do produto (página de obrigado ou área de membros), junto com as instruções de instalação que estão na Área dos pais, em Configurações.
+Fica no GitHub Pages, repositório `thiagolima1709-afk/pequenos-genios`. Toda alteração enviada com `git push` atualiza o site em cerca de 1 minuto.
 
-**Atenção:** nesta versão, quem tiver o link consegue abrir o app. Para liberar o acesso só para quem comprou, o próximo passo é usar o mesmo esquema do Lumi Foco: login dos pais no Supabase mais um webhook da Greenn que libera o acesso vitalício quando a compra é aprovada.
+## Como a venda funciona
+```
+Cliente compra na Greenn (R$ 49,90)  ──►  Greenn avisa o servidor (webhook)
+                                                     │
+                     Supabase grava "compra paga" para aquele e-mail
+                                                     ▼
+Cliente cria a conta no app com o MESMO e-mail  ──►  app libera o acesso vitalício
+```
+- Usa **o mesmo projeto Supabase do Lumi Foco**, mas com tabela e função separadas: `compras_pequenos_genios` e `pg-greenn-webhook`. Comprar um app não libera o outro.
+- As contas de login são compartilhadas entre os dois apps. Quem tem conta no Lumi Foco entra no Pequenos Gênios com o mesmo e-mail e senha, mas só usa o app se tiver comprado.
+- Reembolso ou chargeback na Greenn **bloqueiam** o acesso automaticamente.
+- Sem internet, o app continua abrindo para quem já foi liberado naquele aparelho.
+- O token secreto e a URL do webhook estão em `Downloads\PEQUENOS-GENIOS-SEGREDOS.txt`. Esse arquivo fica fora do GitHub.
+
+## Passo a passo para começar a vender
+
+### 1. Supabase (uma vez só)
+1. **Tabela:** em SQL Editor, cole `supabase/schema.sql` e clique em **Run**.
+2. **Função:** em Edge Functions, clique em **Deploy a new function** e escolha **Via Editor**.
+   - Nome: `pg-greenn-webhook`.
+   - Cole o conteúdo de `supabase/functions/pg-greenn-webhook/index.ts`.
+   - Desligue **Verify JWT** (a Greenn não manda login; a proteção é o token).
+   - Clique em **Deploy**.
+3. **Segredo:** em Edge Functions, abra **Secrets**, crie `PG_WEBHOOK_TOKEN` e use como valor o token do arquivo de segredos.
+
+### 2. Greenn
+1. Crie o produto **Pequenos Gênios** com uma oferta de **R$ 49,90** em pagamento único.
+2. **Página de obrigado:** `https://thiagolima1709-afk.github.io/pequenos-genios/#/obrigado`
+3. **Webhook:** vá em Produtos > ⚙️ > Entrega e integrações > + Adicionar entrega > Webhook.
+   - Cole a URL que está no arquivo de segredos.
+   - Ligue os eventos de **Venda**: paga, reembolsada e chargeback.
+   - Use o webhook de teste do painel para conferir.
+4. Copie o **link do checkout** e coloque em `CONFIG.checkout` no `index.html`. Assim o botão "Comprar" aparece no app.
+   - Coloque também o seu contato em `CONFIG.suporte`.
+5. Opcional: crie no Supabase o segredo `PG_PRODUCT_IDS` com o id do produto, para aceitar só ele.
+
+### 3. Testar
+- Faça uma compra com cupom de 100% ou com o menor valor possível.
+- Crie a conta no app com o mesmo e-mail e veja o acesso liberar.
+
+## Aba Admin
+Sua conta admin (a mesma do Lumi Foco) vê a aba **🛠️ Admin** na Área dos pais. Por ela você:
+- vê todas as compras;
+- **libera** o acesso de um e-mail na mão (por exemplo, quando o Pix caiu mas o aviso da Greenn não chegou);
+- **bloqueia** um acesso.
+
+Para trocar a senha de um cliente que esqueceu, use a aba Admin do Lumi Foco. As contas são as mesmas.
+
+## Recuperação de senha
+O e-mail de "esqueci a senha" do Supabase não chega aos clientes no plano grátis (veja o LEIA-ME do Lumi Foco). Por isso, a tela de login manda falar com o suporte, e você troca a senha pela aba Admin do Lumi Foco.
 
 ## Antes de vender
 - Teste em um celular Android e em um iPhone.
