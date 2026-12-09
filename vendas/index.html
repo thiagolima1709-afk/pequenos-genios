@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pequenos Gênios: app educativo para crianças de 4 a 8 anos</title>
+<meta name="description" content="22 atividades de letras, números, memória, lógica e arte para crianças de 4 a 8 anos. Sem anúncios, com área dos pais. Pagamento único de R$ 49,90 e acesso vitalício.">
+<meta name="theme-color" content="#2F6FE4">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pequenos Gênios: aprender brincando">
+<meta property="og:description" content="22 atividades de letras, números, memória, lógica e arte para crianças de 4 a 8 anos. Sem anúncios. Pagamento único.">
+<meta property="og:image" content="https://thiagolima1709-afk.github.io/pequenos-genios/icon-512.png">
+<meta property="og:url" content="https://thiagolima1709-afk.github.io/pequenos-genios/vendas/">
+<style>
+:root{--blue:#2F6FE4;--blue-d:#1D4FB8;--yellow:#FFC93C;--yellow-d:#E39B00;--green:#2DB36F;--green-d:#1E8F55;--orange:#FF7A2F;--pink:#EE4F84;--purple:#6E4BD8;--gold:#E09A00;--ink:#1B2A4A;--muted:#5B6B8C;--bg:#EEF5FF;--card:#fff;--r:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito','Varela Round','Arial Rounded MT Bold','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:12px}
+.lead{font-size:19px;color:var(--muted);font-weight:700;max-width:640px;text-wrap:pretty}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#E2ECFF;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+
+/* botão */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:900;font-size:20px;border-radius:20px;padding:18px 30px;box-shadow:0 6px 0 var(--green-d);transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.btn small{display:block;font-size:13px;font-weight:800;opacity:.9}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-weight:800;font-size:14px;color:var(--muted)}
+.trust span{white-space:nowrap}
+
+/* topo */
+.nav{position:sticky;top:0;z-index:20;background:rgba(238,245,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #DCE6F7}
+.nav .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;text-decoration:none}
+.nav .login{margin-left:auto;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none;padding:8px 12px;border-radius:12px}
+.nav .login:hover{background:#E2ECFF}
+
+/* hero */
+.hero{padding:44px 0 56px;background:radial-gradient(circle at 10% 0%,#FFF2C9 0,transparent 42%),radial-gradient(circle at 95% 20%,#D9F6E8 0,transparent 40%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,56px);margin:6px 0 16px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{margin-bottom:26px}
+.price-line{font-weight:900;font-size:16px;margin:0 0 14px;color:var(--ink)}
+.price-line b{font-size:22px;color:var(--green-d)}
+.phone{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:40px;background:#1B2A4A;padding:12px;box-shadow:0 30px 60px -20px rgba(27,42,74,.45),0 0 0 2px #2c3d63 inset}
+.phone img{border-radius:30px;aspect-ratio:390/780;object-fit:cover;object-position:top;width:100%}
+.hero .mascot{position:absolute;left:-46px;bottom:28px;filter:drop-shadow(0 10px 14px rgba(27,42,74,.25));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hero .mascot{animation:none}html{scroll-behavior:auto}}
+
+/* faixa de benefícios */
+.strip{background:#fff;border-top:1px solid #DCE6F7;border-bottom:1px solid #DCE6F7;padding:22px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip div{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.strip i{font-style:normal;font-size:28px;flex:none}
+
+/* áreas */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:34px}
+.area{background:var(--c);color:#fff;border-radius:var(--r);padding:22px 20px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.area .ic{font-size:40px;line-height:1}
+.area h3{font-size:21px;margin:12px 0 8px}
+.area ul{margin:0;padding:0;list-style:none;font-weight:700;font-size:15px}
+.area li{padding:3px 0 3px 20px;position:relative}
+.area li:before{content:'★';position:absolute;left:0;opacity:.8;font-size:13px;top:5px}
+
+/* galeria */
+.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 24px;margin:0 -20px;scrollbar-width:thin}
+.shot{flex:none;width:230px;scroll-snap-align:center;text-align:center}
+.shot .frame{background:#1B2A4A;border-radius:30px;padding:8px;box-shadow:0 16px 30px -14px rgba(27,42,74,.45)}
+.shot img{border-radius:23px;aspect-ratio:390/780;object-fit:cover;object-position:top;width:100%}
+.shot p{margin:12px 0 0;font-weight:800;font-size:15px}
+.hint{color:var(--muted);font-weight:700;font-size:14px;margin-top:4px}
+
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:34px}
+.feat{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 5px 0 rgba(27,42,74,.08)}
+.feat .ic{font-size:34px;line-height:1}
+.feat h3{font-size:19px;margin:12px 0 6px}
+.feat p{margin:0;color:var(--muted);font-weight:700;font-size:15.5px}
+
+/* pais */
+.parents{background:#fff}
+.parents .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.checks{list-style:none;padding:0;margin:22px 0 0}
+.checks li{display:flex;gap:12px;padding:10px 0;font-weight:700;border-bottom:1px dashed #DCE6F7}
+.checks li:last-child{border:0}
+.checks b{display:block;font-weight:900}
+.checks span{color:var(--muted);font-size:15.5px}
+.checks .ok{flex:none;width:28px;height:28px;border-radius:50%;background:#DFF7EA;color:var(--green-d);display:grid;place-items:center;font-weight:900;font-size:16px;margin-top:2px}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:24px 22px;box-shadow:0 5px 0 rgba(27,42,74,.08);position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yellow);box-shadow:0 4px 0 var(--yellow-d);font-weight:900;font-size:22px;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-weight:700;font-size:15.5px}
+
+/* oferta */
+.offer{background:linear-gradient(160deg,#2F6FE4,#1D4FB8);color:#fff}
+.offer .box{max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border-radius:30px;padding:34px 28px;text-align:center;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.offer h2{color:#fff;text-align:center}
+.offer .sub{color:#DCE8FF;text-align:center;font-weight:700;margin:0 auto 30px;max-width:560px}
+.offer ul{list-style:none;padding:0;margin:0 0 22px;text-align:left}
+.offer li{padding:8px 0;font-weight:800;display:flex;gap:10px;border-bottom:1px solid #EEF2FA}
+.offer li:before{content:'✓';color:var(--green);font-weight:900}
+.price{margin:6px 0 4px}
+.price .old{display:block;font-weight:800;color:var(--muted);font-size:15px}
+.price .big{font-size:56px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.price .big small{font-size:24px}
+.price .note{display:block;font-weight:800;color:var(--muted);font-size:15px;margin-top:6px}
+.offer .btn{width:100%;margin-top:18px}
+.pay{margin-top:14px;font-weight:800;font-size:14px;color:var(--muted)}
+.guarantee{display:flex;gap:14px;align-items:center;text-align:left;background:#FFF7DD;border-radius:18px;padding:16px;margin-top:22px}
+.guarantee .seal{flex:none;width:62px;height:62px;border-radius:50%;background:var(--yellow);box-shadow:0 4px 0 var(--yellow-d);display:grid;place-items:center;font-weight:900;text-align:center;line-height:1;font-size:22px}
+.guarantee .seal small{display:block;font-size:10px;font-weight:900}
+.guarantee p{margin:0;font-weight:700;font-size:15px}
+
+/* faq */
+.faq{max-width:760px;margin:30px auto 0}
+.faq details{background:#fff;border-radius:18px;margin-bottom:12px;box-shadow:0 4px 0 rgba(27,42,74,.07)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:900;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--blue);font-weight:900}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted);font-weight:700}
+
+/* rodapé */
+footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-weight:700;font-size:15px}
+footer a{color:var(--blue);font-weight:800}
+footer p{margin:6px 0}
+
+/* barra fixa no celular */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #DCE6F7;display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .p{font-weight:900;line-height:1.1;font-size:20px}
+.sticky .p small{display:block;font-size:12px;color:var(--muted);font-weight:800}
+.sticky .btn{flex:1;font-size:17px;padding:14px 16px;border-radius:16px}
+
+@media (max-width:860px){
+  section{padding:52px 0}
+  .hero .wrap,.parents .wrap{grid-template-columns:1fr}
+  .hero{padding-top:28px}
+  .phone{width:min(250px,70vw)}
+  .hero .copy{text-align:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .trust{justify-content:center}
+  .hero .mascot{left:-18px;width:84px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .parents .shotbox{order:-1}
+  .sticky{display:flex}
+}
+@media (max-width:420px){
+  .hide-sm{display:none}
+  body{font-size:16px}
+  .btn{font-size:18px;padding:16px 20px;width:100%}
+  .strip div{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo"><svg class="m" width="34" height="37" viewBox="0 0 120 130" aria-hidden="true"><use href="#mascote"/></svg>Pequenos Gênios</a>
+    <a class="login" href="../"><span class="hide-sm">Já comprei · </span>Entrar</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mascote" viewBox="0 0 120 130">
+    <line x1="60" y1="34" x2="60" y2="18" stroke="#1D4FB8" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="60.0,1.0 63.2,9.6 72.4,10.0 65.2,15.7 67.6,24.5 60.0,19.5 52.4,24.5 54.8,15.7 47.6,10.0 56.8,9.6" fill="#FFC93C" stroke="#E39B00" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="121" rx="13" ry="6.5" fill="#1D4FB8"/><ellipse cx="82" cy="121" rx="13" ry="6.5" fill="#1D4FB8"/>
+    <path d="M18 80 Q5 70 9 57" fill="none" stroke="#3F7FF0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M102 80 Q113 92 109 103" fill="none" stroke="#3F7FF0" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="60" cy="77" r="45" fill="#3F7FF0"/><ellipse cx="60" cy="95" rx="27" ry="20" fill="#8DB9FF"/>
+    <circle cx="44" cy="68" r="12.5" fill="#fff"/><circle cx="76" cy="68" r="12.5" fill="#fff"/>
+    <circle cx="46" cy="70" r="6.5" fill="#1B2A4A"/><circle cx="78" cy="70" r="6.5" fill="#1B2A4A"/>
+    <circle cx="48.5" cy="67" r="2.2" fill="#fff"/><circle cx="80.5" cy="67" r="2.2" fill="#fff"/>
+    <circle cx="31" cy="84" r="6" fill="#FF9BB0" opacity=".75"/><circle cx="89" cy="84" r="6" fill="#FF9BB0" opacity=".75"/>
+    <path d="M49 85 Q60 96 71 85" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow">Para crianças de 4 a 8 anos</span>
+      <h1>Troque o tempo de tela à toa por <em>tempo de aprender brincando</em></h1>
+      <p class="lead">Pequenos Gênios é um app com 22 atividades de letras, números, memória, lógica e arte. O app lê as perguntas em voz alta e a dificuldade se ajusta à idade da criança.</p>
+      <p class="price-line">Pagamento único de <b>R$ 49,90</b> · acesso para sempre</p>
+      <a class="btn buy" href="https://payfast.greenn.com.br/211685/offer/BecgX2">Quero o Pequenos Gênios</a>
+      <div class="trust"><span>🚫 Sem anúncios</span><span>🛡️ Garantia de 7 dias</span><span>📱 Celular, tablet e computador</span></div>
+    </div>
+    <div>
+      <div class="phone">
+        <img src="img/home.webp" alt="Tela inicial do app: o mascote Gênio dá boas-vindas, mostra estrelas, medalhas e os mundos de atividades" width="540" height="1080" fetchpriority="high">
+        <svg class="mascot" width="110" height="119" viewBox="0 0 120 130" aria-hidden="true"><use href="#mascote"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><i>🧩</i>22 atividades</div>
+    <div><i>🔊</i>Perguntas lidas em voz alta</div>
+    <div><i>📈</i>Dificuldade que acompanha a criança</div>
+    <div><i>👨‍👩‍👧</i>Área exclusiva dos pais</div>
+  </div>
+</div>
+
+<!-- ÁREAS -->
+<section id="atividades">
+  <div class="wrap center">
+    <span class="eyebrow">O que tem dentro</span>
+    <h2>5 mundos para explorar</h2>
+    <p class="lead">Cada mundo junta atividades curtas, de poucos minutos, que treinam uma habilidade diferente.</p>
+    <div class="areas" style="text-align:left">
+      <div class="area" style="--c:var(--blue)"><div class="ic">🔤</div><h3>Mundo das Letras</h3><ul><li>Alfabeto interativo</li><li>Letra inicial</li><li>Vogais e consoantes</li><li>Juntando sílabas</li><li>Complete e monte palavras</li></ul></div>
+      <div class="area" style="--c:var(--orange)"><div class="ic">🔢</div><h3>Mundo dos Números</h3><ul><li>Contar objetos</li><li>Somar e subtrair</li><li>Maior e menor</li><li>Formas geométricas</li><li>Qual número falta?</li></ul></div>
+      <div class="area" style="--c:var(--green)"><div class="ic">🧠</div><h3>Desafio da Memória</h3><ul><li>Jogo dos pares</li><li>Memorize as figuras</li><li>Encontre o diferente</li></ul></div>
+      <div class="area" style="--c:var(--gold)"><div class="ic">🧩</div><h3>Pequenos Desafios</h3><ul><li>Complete o padrão</li><li>Qual não combina?</li><li>O que mudou?</li><li>Quebra-cabeça</li></ul></div>
+      <div class="area" style="--c:var(--pink)"><div class="ic">🎨</div><h3>Arte e Cores</h3><ul><li>Desenho livre</li><li>Livro de colorir</li><li>Aprendendo as cores</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="telas" style="padding-top:0">
+  <div class="wrap center">
+    <h2>Veja como é por dentro</h2>
+    <p class="lead">Telas reais do app, com botões grandes e pensadas para mãos pequenas.</p>
+    <div class="gallery" aria-label="Telas do aplicativo">
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/inicial.webp" alt="Atividade Letra Inicial: com que letra começa BANANA?" loading="lazy" width="540" height="1080"></div><p>Com que letra começa?</p></figure>
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/somar.webp" alt="Atividade Somar é Fácil: 8 bolas mais 1 bola, quanto é?" loading="lazy" width="540" height="1080"></div><p>Somar contando objetos</p></figure>
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/padrao.webp" alt="Atividade Complete o Padrão com frutas" loading="lazy" width="540" height="1080"></div><p>Complete o padrão</p></figure>
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/pares.webp" alt="Jogo da memória Encontre os Pares" loading="lazy" width="540" height="1080"></div><p>Jogo da memória</p></figure>
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/colorir.webp" alt="Livro de Colorir com desenhos de casinha, flor, peixinho e foguete" loading="lazy" width="540" height="1080"></div><p>Livro de colorir</p></figure>
+      <figure class="shot" style="margin:0"><div class="frame"><img src="img/conquistas.webp" alt="Tela Minhas Conquistas com estrelas e medalhas" loading="lazy" width="540" height="1080"></div><p>Estrelas e medalhas</p></figure>
+    </div>
+    <p class="hint">Arraste para o lado para ver mais →</p>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <span class="eyebrow">Feito para a criança</span>
+    <h2>Aprende sem perceber que está estudando</h2>
+    <div class="feats" style="text-align:left">
+      <div class="feat"><div class="ic">🔊</div><h3>Não precisa saber ler</h3><p>O Gênio lê cada pergunta em voz alta. É só tocar no alto-falante para ouvir de novo.</p></div>
+      <div class="feat"><div class="ic">📈</div><h3>Dificuldade na medida certa</h3><p>Começa no nível da idade da criança e sobe de nível quando ela acerta tudo.</p></div>
+      <div class="feat"><div class="ic">🔀</div><h3>Sempre tem pergunta nova</h3><p>As perguntas mudam a cada partida, então a criança não decora as respostas.</p></div>
+      <div class="feat"><div class="ic">⭐</div><h3>Estrelas e medalhas</h3><p>Cada acerto vale estrelas e cada atividade bem feita vale uma medalha. Dá vontade de continuar.</p></div>
+      <div class="feat"><div class="ic">💚</div><h3>Errou? Tenta de novo</h3><p>A opção errada só treme de leve e a criança escolhe outra. Errar faz parte de aprender.</p></div>
+      <div class="feat"><div class="ic">🚫</div><h3>Zero anúncios</h3><p>Nada de propaganda no meio da atividade nem botão que leva para outro app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIS -->
+<section class="parents" id="pais">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Para os pais</span>
+      <h2>Você no controle do tempo de tela</h2>
+      <p class="lead">A área dos pais fica protegida por uma conta de matemática e uma senha de 4 números.</p>
+      <ul class="checks">
+        <li><i class="ok">✓</i><div><b>Limite de tempo por dia</b><span>Escolha quantos minutos por dia. Quando acaba, o app avisa e pausa.</span></div></li>
+        <li><i class="ok">✓</i><div><b>Progresso de cada área</b><span>Veja quantas atividades a criança fez e quanto acertou em letras, números, memória, lógica e arte.</span></div></li>
+        <li><i class="ok">✓</i><div><b>Privacidade</b><span>O progresso da criança fica guardado só no aparelho. Não pedimos foto nem nome completo da criança.</span></div></li>
+        <li><i class="ok">✓</i><div><b>Funciona como aplicativo</b><span>Dá para instalar na tela inicial do celular ou tablet, sem passar pela loja de apps.</span></div></li>
+      </ul>
+    </div>
+    <div class="shotbox">
+      <div class="phone"><img src="img/conquistas.webp" alt="Tela de conquistas com o nível da criança e medalhas ganhas" loading="lazy" width="540" height="1080"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap center">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Em 3 passos a criança já está brincando</h2>
+    <div class="steps" style="text-align:left">
+      <div class="step"><h3>Faça a compra</h3><p>Pague uma única vez no Pix, no cartão (pode parcelar) ou no boleto.</p></div>
+      <div class="step"><h3>Crie sua conta</h3><p>Abra o app e crie a conta com <b>o mesmo e-mail que usou na compra</b>. O acesso é liberado na hora.</p></div>
+      <div class="step"><h3>Hora de brincar</h3><p>Escolha a idade da criança e um amiguinho. Pronto, é só começar a aventura!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer" id="comprar">
+  <div class="wrap">
+    <h2>Leve o Pequenos Gênios hoje</h2>
+    <p class="sub">Sem mensalidade e sem renovação: você paga uma vez e usa para sempre.</p>
+    <div class="box">
+      <ul>
+        <li>22 atividades em 5 mundos</li>
+        <li>Perguntas novas a cada partida, em 3 níveis</li>
+        <li>Narração em voz alta</li>
+        <li>Área dos pais com limite de tempo e progresso</li>
+        <li>Celular, tablet e computador</li>
+        <li>Sem anúncios e acesso vitalício</li>
+      </ul>
+      <div class="price">
+        <span class="old">Pagamento único</span>
+        <span class="big"><small>R$</small> 49,90</span>
+        <span class="note">ou parcelado no cartão</span>
+      </div>
+      <a class="btn buy" href="https://payfast.greenn.com.br/211685/offer/BecgX2">Quero o Pequenos Gênios</a>
+      <p class="pay">Pix · Cartão · Boleto · Pagamento seguro pela Greenn</p>
+      <div class="guarantee">
+        <div class="seal">7<small>DIAS</small></div>
+        <p><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias e você recebe 100% do valor de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap center">
+    <h2>Dúvidas frequentes</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>Para qual idade é o app?</summary><p>Para crianças de 4 a 8 anos. Ao começar, você escolhe a idade e o app ajusta o nível das perguntas.</p></details>
+      <details><summary>Preciso baixar na Play Store ou App Store?</summary><p>Não. O Pequenos Gênios abre pelo navegador. Se quiser, você pode instalar na tela inicial do celular ou tablet e ele passa a abrir como um aplicativo.</p></details>
+      <details><summary>Funciona em iPhone, Android e computador?</summary><p>Sim. Funciona em celulares e tablets Android e iPhone/iPad, e também no computador.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Depois do pagamento, abra o app e crie sua conta com o mesmo e-mail usado na compra. Pix e cartão são liberados em poucos minutos. No boleto, o acesso é liberado quando o pagamento é compensado.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 49,90 uma única vez e o acesso é vitalício.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Para entrar na conta, sim. Depois de aberto uma vez, o app guarda as atividades no aparelho e continua funcionando mesmo com a internet fraca.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso nesse prazo e recebe 100% do valor de volta.</p></details>
+      <details><summary>Como falo com o suporte?</summary><p>Pelo WhatsApp <a href="https://wa.me/5593991341955" target="_blank" rel="noopener">(93) 99134-1955</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg width="54" height="58" viewBox="0 0 120 130" aria-hidden="true" style="margin:0 auto 8px;display:block"><use href="#mascote"/></svg>
+    <p><b>Pequenos Gênios</b>: aprender brincando é descobrir um mundo de possibilidades!</p>
+    <p>Suporte pelo WhatsApp: <a href="https://wa.me/5593991341955" target="_blank" rel="noopener">(93) 99134-1955</a> · <a href="../">Já comprei, entrar no app</a></p>
+    <p style="font-size:13px;margin-top:14px">Este site não é afiliado ao Facebook nem à Meta.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">R$ 49,90<small>pagamento único</small></div>
+  <a class="btn buy" href="https://payfast.greenn.com.br/211685/offer/BecgX2">Quero o app</a>
+</div>
+
+<script>
+/* Pixel da Meta: cole aqui o ID do seu Pixel (só números) para medir as vendas dos anúncios. */
+var META_PIXEL_ID = '';
+
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+
+/* Leva os parâmetros do anúncio (utm, fbclid) para o checkout, e avisa o Pixel do clique em comprar. */
+(function () {
+  var qs = location.search.slice(1);
+  document.querySelectorAll('a.buy').forEach(function (a) {
+    if (qs) a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + qs;
+    a.addEventListener('click', function () {
+      if (window.fbq) fbq('track', 'InitiateCheckout', { value: 49.90, currency: 'BRL' });
+    });
+  });
+})();
+
+/* Barra de compra fixa no celular: aparece depois do topo e some na seção de oferta. */
+(function () {
+  var bar = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('comprar');
+  if (!('IntersectionObserver' in window)) { bar.classList.add('show'); return; }
+  var heroVis = true, offerVis = false;
+  var upd = function () { bar.classList.toggle('show', !heroVis && !offerVis); };
+  new IntersectionObserver(function (e) { heroVis = e[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(function (e) { offerVis = e[0].isIntersecting; upd(); }).observe(offer);
+})();
+</script>
+</body>
+</html>

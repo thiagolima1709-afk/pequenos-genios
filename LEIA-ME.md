@@ -94,3 +94,9 @@ O e-mail de "esqueci a senha" do Supabase não chega aos clientes no plano grát
 - Peça a um profissional de educação infantil que revise as atividades.
 - Tenha **Termos de Uso** e **Política de Privacidade** publicados.
 - Não prometa resultados garantidos de aprendizagem. Descreva só o que o app realmente tem.
+
+## Página de vendas
+
+- Endereço: https://thiagolima1709-afk.github.io/pequenos-genios/vendas/ (use este link nos anúncios).
+- Arquivo: `vendas/index.html`; prints das telas em `vendas/img/`.
+- Pixel da Meta: cole o ID em `META_PIXEL_ID` no fim de `vendas/index.html` e publique. A página registra PageView e InitiateCheckout (clique em comprar) e repassa os parâmetros do anúncio (utm, fbclid) para o checkout.
