@@ -576,7 +576,7 @@ const CONFIG = {
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5Y2V3cHppbGVhbnZ4YmlpcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNDMxMTcsImV4cCI6MjExMTkxOTExN30.q-fVQ_sclfWbyL3IqEFp-3OGN7cnDEXxpWnIbMvVbKY', // chave pública "anon" (feita para ficar no app)
   checkout: 'https://payfast.greenn.com.br/211685/offer/BecgX2',          // link do checkout da oferta na Greenn (R$ 49,90)
   price: 'R$ 49,90',
-  suporte: '',           // contato de suporte mostrado na tela de login (ex.: WhatsApp ou e-mail)
+  suporte: 'WhatsApp (93) 99134-1955',           // contato de suporte mostrado na tela de login (ex.: WhatsApp ou e-mail)
 };
 const CLOUD = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
 const ACC_KEY = 'pequenos-genios-acesso';
@@ -681,7 +681,7 @@ function renderNoPurchase() {
     <div class="panel center"><h2>Quase lá!</h2>
       <p>Ainda não encontramos uma compra para<br><b>${esc(ACC.user.email)}</b></p>
       <p class="muted">Se você acabou de pagar, a liberação pode levar alguns minutos. Pix e cartão costumam ser liberados rápido. Confira se usou <b>este mesmo e-mail</b> na compra.</p>
-      <div class="row" style="flex-direction:column"><button class="btn g full" id="chk">🔄 Já comprei, verificar de novo</button>${buyButton()}<button class="btn w full" id="out">Sair e entrar com outro e-mail</button></div>
+      <div class="row" style="flex-direction:column"><button class="btn g full" id="chk">🔄 Já comprei, verificar de novo</button>${buyButton()}<button class="btn w full" id="out">Sair e entrar com outro e-mail</button></div>${CONFIG.suporte ? `<p class="muted">Precisa de ajuda? Fale com o suporte: <b>${esc(CONFIG.suporte)}</b></p>` : ""}
     </div></main>`;
   $('#chk').onclick = async () => {
     $('#chk').disabled = true;
