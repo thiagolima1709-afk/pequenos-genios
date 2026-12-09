@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pequenos Gênios</title>
+<meta name="description" content="Aplicativo educativo para crianças de 4 a 8 anos: letras, números, memória, lógica e arte.">
+<meta name="theme-color" content="#2F6FE4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pequenos Gênios">
+<style>
+:root{--blue:#2F6FE4;--blue-d:#1D4FB8;--yellow:#FFC93C;--green:#2DB36F;--orange:#FF8A3D;--pink:#F25C8A;--ink:#1B2A4A;--muted:#5B6B8C;--bg:#EEF5FF;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito','Varela Round','Arial Rounded MT Bold','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0%,#FFF5D6 0,transparent 38%),radial-gradient(circle at 100% 25%,#DFFBEF 0,transparent 32%),var(--bg);background-attachment:fixed;-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+input{-webkit-user-select:text;user-select:text}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--c,var(--blue));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.top h1{flex:1;margin:0;font-size:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-size:36px;font-weight:900;line-height:1;padding-bottom:5px}
+.logo-mini{flex:none;display:grid;place-items:center;width:46px;height:46px;background:#fff;border-radius:50%}
+.pill{flex:none;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:900;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.screen{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.center{text-align:center}
+.hello{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.bubble{background:#fff;border-radius:22px;padding:14px 18px;font-weight:800;font-size:19px;position:relative;box-shadow:0 4px 0 rgba(27,42,74,.08)}
+.bubble:before{content:'';position:absolute;left:-9px;top:26px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 4px 0 rgba(27,42,74,.08)}
+.stat b{display:block;font-size:25px;font-weight:900}
+.stat span{font-size:13px;color:var(--muted);font-weight:800}
+.next{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#FFD45C,#FFB800);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;box-shadow:0 5px 0 #E39B00}
+.next .ic{font-size:48px;flex:none}
+.next small{font-weight:900;opacity:.75;text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+.next h3{margin:2px 0 0;font-size:20px;font-weight:900}
+.next .go{margin-left:auto;flex:none;background:#fff;border-radius:16px;padding:10px 14px;font-weight:900;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.sec{font-size:19px;font-weight:900;margin:20px 2px 10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cat{background:var(--c);color:#fff;border-radius:var(--r);padding:16px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .1s}
+.cat:active,.act:active,.next:active{transform:translateY(3px)}
+.cat .ic{font-size:44px}
+.cat h2{margin:4px 0 2px;font-size:21px;font-weight:900}
+.cat p{margin:0;font-weight:700;opacity:.95;font-size:14px}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.bar.dark{background:#E3EAF7}.bar.dark i{background:var(--green)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.act{background:#fff;border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 5px 0 rgba(27,42,74,.1);position:relative;transition:transform .1s}
+.act .ic{font-size:46px}
+.act h3{margin:6px 0 6px;font-size:16px;font-weight:900}
+.act .medal{position:absolute;top:8px;right:10px;font-size:22px}
+.lvl{display:inline-block;background:#E6EFFF;color:var(--blue);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+.play{text-align:center}
+.dots{display:flex;justify-content:center;gap:9px;margin:2px 0 10px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#C9D6EE;transition:.2s}
+.dots i.on{background:var(--green)}.dots i.cur{background:var(--blue);transform:scale(1.3)}
+.prompt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:23px;font-weight:900;margin:4px 0 12px}
+.speak{flex:none;border:0;background:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;box-shadow:0 3px 0 rgba(27,42,74,.14)}
+.visual{margin-bottom:14px}
+.big-emoji{font-size:104px;line-height:1.15}
+.word{font-size:40px;font-weight:900;letter-spacing:4px}
+.gap{display:inline-block;min-width:34px;border-bottom:5px solid var(--blue);color:var(--blue);line-height:1.1}
+.eq{font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.eq.big{font-size:56px}
+.eq.col{flex-direction:column;gap:2px;margin:0}
+.eq.col .objs{margin:0}
+.lt-big{background:#fff;border-radius:16px;padding:4px 18px;box-shadow:0 4px 0 #C9D6EE;color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.opts.grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);width:min(100%,calc(var(--cols) * 88px));margin:0 auto;gap:8px}
+.opt{min-width:90px;min-height:90px;padding:8px 14px;border-radius:22px;border:4px solid #DCE6F7;background:#fff;font-size:40px;font-weight:900;box-shadow:0 5px 0 #C9D6EE;transition:transform .08s;display:inline-flex;align-items:center;justify-content:center}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #C9D6EE}
+.opts.grid .opt{min-width:0;min-height:0;aspect-ratio:1;padding:2px;font-size:clamp(24px,7.5vw,42px);border-radius:16px;border-width:3px}
+.opt.ok{background:#DFF7EA;border-color:var(--green);box-shadow:0 5px 0 #1E8F55}
+.opt.no{background:#FFE9E9;border-color:#FF9C9C;opacity:.55;animation:shake .4s}
+.shake{animation:shake .4s}
+.opt svg{width:76px;height:76px;display:block}
+.opt.wide{font-size:30px;min-width:120px}
+.opt.sw{padding:10px}
+.opt.grpopt{font-size:30px;max-width:210px;padding:10px}
+.swatch{display:block;width:62px;height:62px;border-radius:50%;border:3px solid rgba(0,0,0,.18)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.hint{margin-top:16px;background:#FFF4CC;border-radius:16px;padding:12px 16px;font-weight:800;font-size:18px;display:inline-block;max-width:520px}
+.objs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;max-width:460px;margin:0 auto;line-height:1.15}
+.objs.sm{font-size:30px}
+.grp{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px 8px;background:#fff;border-radius:14px;box-shadow:0 3px 0 #DCE6F7}
+.gone{position:relative;filter:grayscale(1);opacity:.45}
+.gone:after{content:'✖';position:absolute;inset:0;display:grid;place-items:center;color:#E53935;font-size:.85em}
+.pat{font-size:46px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:#fff;border-radius:20px;padding:12px;box-shadow:0 4px 0 #DCE6F7}
+.memo{font-size:64px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px;box-shadow:0 5px 0 rgba(27,42,74,.08)}
+.count{font-size:22px;font-weight:900;color:var(--muted);margin-top:12px}
+.slots{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.slot{min-width:78px;height:72px;padding:0 8px;border-radius:16px;border:4px dashed #B8C7E3;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--blue);background:#fff}
+.slot.f{border-style:solid;border-color:var(--green);background:#DFF7EA;color:var(--ink)}
+.boards{display:flex;justify-content:center}
+.lbl{font-weight:900;color:var(--muted);margin:4px 0 6px}
+.mini{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px;background:#fff;padding:8px;border-radius:16px;box-shadow:0 4px 0 #C9D6EE;width:min(100%,calc(var(--cols) * 80px))}
+.mini span{font-size:clamp(24px,7vw,40px);aspect-ratio:1;display:grid;place-items:center}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:0 auto}
+.card{aspect-ratio:3/4;border:0;background:transparent;perspective:600px;padding:0}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.card.open .in,.card.done .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .f{background:linear-gradient(135deg,#3CCB83,#1E9A5C);box-shadow:0 4px 0 #18804B;font-size:30px;color:#fff;font-weight:900}
+.card .b{background:#fff;transform:rotateY(180deg);font-size:clamp(30px,9vw,50px);box-shadow:0 4px 0 #C9D6EE}
+.card.done .b{background:#DFF7EA}
+.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(88vw,330px);margin:0 auto;background:#D5E1F5;padding:8px;border-radius:20px}
+.tile{aspect-ratio:1;border:0;border-radius:14px;font-size:42px;font-weight:900;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tile.empty{background:transparent;box-shadow:none}
+.goal{display:inline-grid;grid-template-columns:repeat(3,22px);gap:3px;vertical-align:middle;margin-left:6px}
+.goal i{height:22px;border-radius:5px;color:#fff;font-size:12px;font-style:normal;font-weight:900;display:grid;place-items:center}
+.drawwrap{background:#fff;border-radius:20px;box-shadow:0 5px 0 rgba(27,42,74,.1);overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;touch-action:none}
+.palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.pc{width:42px;height:42px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #C9D6EE;padding:0}
+.pc.sel{box-shadow:0 0 0 4px var(--ink);transform:scale(1.1)}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.tool{border:0;background:#fff;border-radius:14px;padding:10px 13px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #C9D6EE}
+.tool.sel{background:var(--ink);color:#fff;box-shadow:0 4px 0 #000}
+.color-svg{width:min(92vw,440px);height:auto;background:#fff;border-radius:20px;box-shadow:0 5px 0 rgba(27,42,74,.1);display:block;margin:0 auto}
+.color-svg .rg{cursor:pointer}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.lt{aspect-ratio:1;border:0;border-radius:16px;background:#fff;font-size:30px;font-weight:900;box-shadow:0 4px 0 #C9D6EE;position:relative;color:var(--blue)}
+.lt.seen{background:#E6EFFF}
+.lt.seen:after{content:'✓';position:absolute;top:2px;right:7px;font-size:14px;color:var(--green)}
+.showcase{background:#fff;border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:0 5px 0 rgba(27,42,74,.08);display:flex;align-items:center;justify-content:center;gap:18px;min-height:150px}
+.showcase .L{font-size:84px;font-weight:900;color:var(--blue);line-height:1}
+.showcase .L small{font-size:54px;color:var(--orange);margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:14px 22px;font-size:19px;font-weight:900;background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue-d);min-height:56px;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue-d)}
+.btn.g{background:var(--green);box-shadow:0 5px 0 #1E8F55}
+.btn.y{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #E39B00}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 5px 0 #C9D6EE}
+.btn.r{background:#E5484D;box-shadow:0 5px 0 #B3262B}
+.btn.sm{font-size:15px;padding:10px 14px;min-height:44px;border-radius:14px}
+.btn.full{width:100%}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.end h2{font-size:32px;margin:8px 0 4px;font-weight:900}
+.starsrow{font-size:42px;letter-spacing:4px}
+.panel{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 0 rgba(27,42,74,.08);margin-bottom:14px;text-align:left}
+.panel.center{text-align:center}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:900}
+.panel p{line-height:1.45}
+.field{display:block;margin:12px 0}
+.field>span{display:block;font-weight:800;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;font:inherit;font-size:21px;font-weight:800;padding:12px 16px;border-radius:14px;border:3px solid #DCE6F7;outline:none;color:var(--ink)}
+.inp:focus{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:3px solid #DCE6F7;background:#fff;border-radius:14px;padding:8px 13px;font-weight:900;font-size:19px}
+.chip.sel{border-color:var(--blue);background:#E6EFFF}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.tab{flex:none;border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:#fff;box-shadow:0 3px 0 #C9D6EE;font-size:15px}
+.tab.sel{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid #EEF2FA;text-align:left}
+th{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-weight:700;font-size:14px;line-height:1.45}
+.pin{display:flex;gap:12px;justify-content:center;margin:14px 0 18px}
+.pin i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
+.pin i.f{background:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,78px);gap:10px;justify-content:center}
+.key{height:66px;border:0;border-radius:18px;background:#fff;font-size:28px;font-weight:900;box-shadow:0 4px 0 #C9D6EE}
+.key:active{transform:translateY(3px)}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.md{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;font-weight:800;font-size:13px;box-shadow:0 4px 0 rgba(27,42,74,.08)}
+.md b{display:block;font-size:32px}
+.md.lock{opacity:.45;filter:grayscale(1)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2FA;font-weight:800}
+.switch:last-child{border-bottom:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:900;font-size:18px;transition:transform .3s;z-index:50;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.plus{position:fixed;z-index:55;font-size:26px;font-weight:900;pointer-events:none;animation:up 1s ease-out forwards;color:#E39B00;text-shadow:0 2px 0 #fff}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.bounce{animation:bounce 1.8s ease-in-out infinite;display:inline-block}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ttl{font-size:36px;font-weight:900;color:var(--blue);margin:6px 0 2px;text-align:center}
+.slogan{text-align:center;font-weight:800;color:var(--muted);margin:0 0 16px}
+.links{text-align:center;margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (max-width:420px){.opt{min-width:78px;min-height:78px;font-size:34px}.big-emoji{font-size:90px}.word{font-size:34px;letter-spacing:3px}.opt svg{width:64px;height:64px}.swatch{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =========================================================
+   Pequenos Gênios — app educativo (4 a 8 anos)
+   Tudo fica salvo só neste aparelho (localStorage).
+   ========================================================= */
+const VERSION = '1.0.0';
+const KEY = 'pequenos-genios-v1';
+
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, k) => shuffle(a).slice(0, k);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function starPts(cx, cy, R, r, n = 5) { const p = []; for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, d = i % 2 ? r : R; p.push((cx + d * Math.cos(a)).toFixed(1) + ',' + (cy + d * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+function polyPts(cx, cy, R, n) { const p = []; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / n; p.push((cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+
+/* ---------- estado salvo ---------- */
+const DEFAULT = { child: null, stars: 0, medals: {}, levels: {}, stats: {}, history: [], visited: {}, settings: { sound: true, voice: true, limit: 0 }, pin: null, usage: { date: today(), sec: 0, extra: 0 } };
+let S = load();
+function load() {
+  const base = JSON.parse(JSON.stringify(DEFAULT));
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return { ...base, ...s, settings: { ...base.settings, ...(s.settings || {}) }, usage: { ...base.usage, ...(s.usage || {}) } }; } catch (e) { }
+  return base;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+/* ---------- sons e voz ---------- */
+let AC;
+function tone(freqs, dur = .12, type = 'sine', gap = .09, vol = .18) {
+  if (!S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime;
+    freqs.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * gap;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .05);
+    });
+  } catch (e) { }
+}
+const sfx = {
+  ok: () => tone([660, 880, 1175], .18, 'triangle', .08),
+  no: () => tone([330, 262], .2, 'sine', .12, .12),
+  tap: () => tone([600], .06, 'sine', 0, .07),
+  win: () => tone([523, 659, 784, 1047, 1319], .22, 'triangle', .1),
+};
+let ptVoice = null;
+function loadVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  const br = vs.filter(v => /pt[-_]BR/i.test(v.lang)), pt = vs.filter(v => /^pt/i.test(v.lang));
+  ptVoice = br.find(v => v.localService) || br[0] || pt.find(v => v.localService) || pt[0] || null;
+}
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function say(text) {
+  if (!S.settings.voice || !('speechSynthesis' in window) || !text) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; if (ptVoice) u.voice = ptVoice; u.rate = .9; u.pitch = 1.15; speechSynthesis.speak(u); } catch (e) { }
+}
+
+/* ---------- temporizadores da tela atual ---------- */
+let timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; try { speechSynthesis.cancel(); } catch (e) { } }
+
+/* ---------- efeitos ---------- */
+function toast(msg, ms = 2400) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+function confetti(n = 40) {
+  const cols = ['#2F6FE4', '#FFC93C', '#2DB36F', '#FF8A3D', '#F25C8A', '#8E44D8'];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div'); d.className = 'confetti';
+    d.style.left = Math.random() * 100 + 'vw'; d.style.background = pick(cols);
+    d.style.animationDuration = (1.4 + Math.random() * 1.4) + 's'; d.style.animationDelay = (Math.random() * .4) + 's';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3400);
+  }
+}
+function popStar(el) {
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
+  const d = document.createElement('div'); d.className = 'plus'; d.textContent = '+1 ⭐';
+  d.style.left = (r.left + r.width / 2 - 30) + 'px'; d.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+}
+function addStars(n) { S.stars += n; save(); const el = $('#starCount'); if (el) el.textContent = S.stars; }
+
+/* ---------- mascote original: o Gênio ---------- */
+function mascot(size = 120, mood = '') {
+  const eyes = mood === 'sleep'
+    ? '<path d="M34 69 Q44 76 54 69" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/><path d="M66 69 Q76 76 86 69" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>'
+    : '<circle cx="44" cy="68" r="12.5" fill="#fff"/><circle cx="76" cy="68" r="12.5" fill="#fff"/><circle cx="46" cy="70" r="6.5" fill="#1B2A4A"/><circle cx="78" cy="70" r="6.5" fill="#1B2A4A"/><circle cx="48.5" cy="67" r="2.2" fill="#fff"/><circle cx="80.5" cy="67" r="2.2" fill="#fff"/>';
+  const mouth = mood === 'sleep' ? '<ellipse cx="60" cy="90" rx="6" ry="4" fill="#1B2A4A"/>' : '<path d="M49 85 Q60 96 71 85" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>';
+  return `<svg width="${size}" height="${Math.round(size * 130 / 120)}" viewBox="0 0 120 130" aria-hidden="true"><line x1="60" y1="34" x2="60" y2="18" stroke="#1D4FB8" stroke-width="4" stroke-linecap="round"/><polygon points="${starPts(60, 14, 13, 5.5)}" fill="#FFC93C" stroke="#E39B00" stroke-width="2" stroke-linejoin="round"/><ellipse cx="38" cy="121" rx="13" ry="6.5" fill="#1D4FB8"/><ellipse cx="82" cy="121" rx="13" ry="6.5" fill="#1D4FB8"/><path d="M18 80 Q5 70 9 57" fill="none" stroke="#3F7FF0" stroke-width="9" stroke-linecap="round"/><path d="M102 80 Q113 92 109 103" fill="none" stroke="#3F7FF0" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="77" r="45" fill="#3F7FF0"/><ellipse cx="60" cy="95" rx="27" ry="20" fill="#8DB9FF"/>${eyes}<circle cx="31" cy="84" r="6" fill="#FF9BB0" opacity=".75"/><circle cx="89" cy="84" r="6" fill="#FF9BB0" opacity=".75"/>${mouth}</svg>`;
+}
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const VOW = ['A', 'E', 'I', 'O', 'U'];
+const CONS = ALPHA.filter(l => !VOW.includes(l));
+const plain = w => /^[A-Z]+$/.test(w);
+const L_BASE = [['A', 'ABELHA', '🐝'], ['B', 'BOLA', '⚽'], ['C', 'CASA', '🏠'], ['D', 'DADO', '🎲'], ['E', 'ELEFANTE', '🐘'], ['F', 'FOCA', '🦭'], ['G', 'GATO', '🐱'], ['H', 'HIPOPÓTAMO', '🦛'], ['I', 'ILHA', '🏝️'], ['J', 'JACARÉ', '🐊'], ['K', 'KIWI', '🥝'], ['L', 'LEÃO', '🦁'], ['M', 'MAÇÃ', '🍎'], ['N', 'NAVIO', '🚢'], ['O', 'OVO', '🥚'], ['P', 'PATO', '🦆'], ['Q', 'QUEIJO', '🧀'], ['R', 'RATO', '🐭'], ['S', 'SAPO', '🐸'], ['T', 'TOMATE', '🍅'], ['U', 'UVA', '🍇'], ['V', 'VACA', '🐮'], ['W', 'WAFFLE', '🧇'], ['X', 'XÍCARA', '☕'], ['Y', 'YAKISOBA', '🍜'], ['Z', 'ZEBRA', '🦓']];
+const L_EXTRA = [['A', 'AVIÃO', '✈️'], ['B', 'BANANA', '🍌'], ['C', 'CACHORRO', '🐶'], ['D', 'DENTE', '🦷'], ['E', 'ESTRELA', '⭐'], ['F', 'FLOR', '🌸'], ['G', 'GIRAFA', '🦒'], ['L', 'LUA', '🌙'], ['M', 'MACACO', '🐵'], ['N', 'NUVEM', '☁️'], ['P', 'PEIXE', '🐟'], ['R', 'RELÓGIO', '⏰'], ['S', 'SOL', '☀️'], ['T', 'TARTARUGA', '🐢'], ['U', 'URSO', '🐻'], ['V', 'VELA', '🕯️'], ['B', 'BORBOLETA', '🦋'], ['C', 'CAVALO', '🐴'], ['P', 'PIPOCA', '🍿'], ['M', 'MORANGO', '🍓'], ['J', 'JANELA', '🪟'], ['E', 'ESCOLA', '🏫'], ['F', 'FOGO', '🔥'], ['G', 'GALO', '🐓'], ['T', 'TREM', '🚂'], ['R', 'ROSA', '🌹'], ['O', 'OLHO', '👁️'], ['I', 'IGREJA', '⛪'], ['A', 'ANEL', '💍'], ['D', 'DINOSSAURO', '🦕']];
+const L_WORDS = [...L_BASE, ...L_EXTRA].map(([l, w, e]) => ({ l, w, e }));
+const SYLW = [[['BO', 'LA'], '⚽'], [['CA', 'SA'], '🏠'], [['GA', 'TO'], '🐱'], [['PA', 'TO'], '🦆'], [['SA', 'PO'], '🐸'], [['DA', 'DO'], '🎲'], [['VA', 'CA'], '🐮'], [['BO', 'LO'], '🎂'], [['MO', 'TO'], '🏍️'], [['LU', 'A'], '🌙'], [['SO', 'PA'], '🍲'], [['PE', 'RA'], '🍐'], [['FO', 'CA'], '🦭'], [['BO', 'TA'], '🥾'], [['PI', 'PA'], '🪁'], [['RO', 'SA'], '🌹'], [['GA', 'LO'], '🐓'], [['U', 'VA'], '🍇'], [['O', 'VO'], '🥚'], [['FO', 'GO'], '🔥'], [['BO', 'NE', 'CA'], '🪆'], [['CA', 'VA', 'LO'], '🐴'], [['MA', 'CA', 'CO'], '🐵'], [['JA', 'NE', 'LA'], '🪟'], [['BA', 'NA', 'NA'], '🍌'], [['PI', 'PO', 'CA'], '🍿'], [['TO', 'MA', 'TE'], '🍅'], [['CA', 'ME', 'LO'], '🐫'], [['GI', 'RA', 'FA'], '🦒'], [['SA', 'PA', 'TO'], '👞'], [['PE', 'TE', 'CA'], '🏓'], [['CA', 'NE', 'TA'], '🖊️'], [['SA', 'LA', 'DA'], '🥗'], [['MO', 'LE', 'CA'], '🧒']].map(([p, e]) => ({ p, w: p.join(''), e }));
+const SYL_C = ['B', 'D', 'F', 'L', 'M', 'N', 'P', 'R', 'S', 'T', 'V'];
+const OBJ = ['🍎', '🐟', '⭐', '🎈', '🐞', '🚗', '🌸', '🐥', '🍓', '⚽', '🐢', '🍪'];
+const ANIMALS = ['🐶', '🐱', '🐰', '🦊', '🐻', '🐼', '🐸', '🐵', '🦁', '🐮', '🐷', '🐔', '🐧', '🦒', '🐘', '🦉'];
+const MEMO = ['🍎', '🐶', '⭐', '🚗', '🎈', '🐟', '🌸', '⚽', '🐱', '🍌', '🚀', '🎁', '🐸', '🍓', '🐢', '☀️', '🌙', '🎸', '🐰', '🍦', '🦋', '🍕'];
+const SHAPES = [
+  { id: 'circ', n: 'círculo', a: 'no', sides: 0, svg: '<circle cx="50" cy="50" r="40"/>', h: 'O círculo é redondo, como uma bola, e não tem pontas.' },
+  { id: 'quad', n: 'quadrado', a: 'no', sides: 4, svg: '<rect x="12" y="12" width="76" height="76" rx="3"/>', h: 'O quadrado tem 4 lados do mesmo tamanho.' },
+  { id: 'tri', n: 'triângulo', a: 'no', sides: 3, svg: '<polygon points="50,8 92,88 8,88"/>', h: 'O triângulo tem 3 lados e 3 pontas.' },
+  { id: 'ret', n: 'retângulo', a: 'no', sides: 4, svg: '<rect x="4" y="26" width="92" height="48" rx="3"/>', h: 'O retângulo tem 4 lados: dois compridos e dois curtos.' },
+  { id: 'est', n: 'estrela', a: 'na', sides: 0, svg: `<polygon points="${starPts(50, 54, 46, 19)}"/>`, h: 'A estrela tem 5 pontas.' },
+  { id: 'los', n: 'losango', a: 'no', sides: 4, svg: '<polygon points="50,4 88,50 50,96 12,50"/>', h: 'O losango parece um quadrado de ponta para cima, como uma pipa.' },
+  { id: 'oval', n: 'oval', a: 'no', sides: 0, svg: '<ellipse cx="50" cy="50" rx="45" ry="28"/>', h: 'O oval é redondo e comprido, como um ovo deitado.' },
+  { id: 'pen', n: 'pentágono', a: 'no', sides: 5, svg: `<polygon points="${polyPts(50, 54, 46, 5)}"/>`, h: 'O pentágono tem 5 lados.' },
+  { id: 'hex', n: 'hexágono', a: 'no', sides: 6, svg: `<polygon points="${polyPts(50, 50, 46, 6)}"/>`, h: 'O hexágono tem 6 lados, como um favo de mel.' },
+];
+const SHCOL = ['#2F6FE4', '#FF8A3D', '#2DB36F', '#F25C8A', '#E8A200', '#8E44D8'];
+const shapeSVG = (s, c) => `<svg viewBox="0 0 100 100" role="img" aria-label="${s.n}"><g fill="${c}" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round">${s.svg}</g></svg>`;
+const DIFF = {
+  1: [['🍎', '🍌'], ['🐶', '🐸'], ['⭐', '🌙'], ['🚗', '🎈'], ['🌸', '🍀'], ['🐟', '🐔'], ['⚽', '🎁']],
+  2: [['🐱', '🐯'], ['🍎', '🍅'], ['🐻', '🐼'], ['⚽', '🏀'], ['🍊', '🍋'], ['🐭', '🐰'], ['🚗', '🚕']],
+  3: [['😀', '😃'], ['🌕', '🌝'], ['🐥', '🐤'], ['🌲', '🌳'], ['🐻', '🐨'], ['🍊', '🍑'], ['💙', '💜'], ['🚙', '🚗']],
+};
+const PAT_SETS = [['🔴', '🔵', '🟢', '🟡', '🟣'], ['🍎', '🍌', '🍇', '🍓', '🍊'], ['🐶', '🐱', '🐰', '🐸', '🐵'], ['⭐', '🌙', '☀️', '☁️', '🌈'], ['🟥', '🟦', '🟩', '🟨', '🟪']];
+const UNITS = { 1: ['AB'], 2: ['AAB', 'ABB', 'ABC'], 3: ['ABC', 'AABB', 'ABBC', 'ABCD'] };
+const GROUPS = [
+  { n: 'frutas', i: ['🍎', '🍌', '🍇', '🍐', '🍓', '🍉', '🍍', '🍒'] },
+  { n: 'animais', i: ['🐶', '🐱', '🐰', '🐮', '🐷', '🐸', '🐵', '🦁'] },
+  { n: 'veículos', i: ['🚗', '🚌', '🚲', '✈️', '🚂', '🚤', '🚜', '🚁'] },
+  { n: 'roupas', i: ['👕', '👖', '👗', '🧦', '🧢', '👟', '🧤', '🧣'] },
+  { n: 'instrumentos musicais', i: ['🎸', '🥁', '🎺', '🎹', '🎻', '🪗'] },
+];
+const COLORS = [{ n: 'vermelho', c: '#E53935' }, { n: 'azul', c: '#1E6FE0' }, { n: 'amarelo', c: '#FFD000' }, { n: 'verde', c: '#2DB36F' }, { n: 'laranja', c: '#FF8A1F' }, { n: 'roxo', c: '#8E44D8' }, { n: 'rosa', c: '#FF7EB6' }, { n: 'marrom', c: '#8B5A2B' }, { n: 'preto', c: '#222222' }, { n: 'branco', c: '#FFFFFF' }];
+const OBJCOL = [['🍌', 'amarelo'], ['🍓', 'vermelho'], ['🐸', 'verde'], ['🥕', 'laranja'], ['🍆', 'roxo'], ['🐷', 'rosa'], ['🐻', 'marrom'], ['🍇', 'roxo'], ['🍅', 'vermelho'], ['🌻', 'amarelo'], ['🥦', 'verde'], ['🐳', 'azul'], ['🍊', 'laranja'], ['☁️', 'branco'], ['🎱', 'preto'], ['🦩', 'rosa']];
+const PALETTE = ['#E53935', '#FF8A1F', '#FFD000', '#2DB36F', '#1E6FE0', '#8E44D8', '#FF7EB6', '#8B5A2B', '#7FD3FF', '#A5E05A', '#222222', '#FFFFFF'];
+const AVATARS = ['🦁', '🐼', '🦊', '🐰', '🐯', '🐨', '🦄', '🐸', '🐵', '🐶', '🐱', '🐧'];
+const TITLES = [[0, 'Pequeno Explorador'], [20, 'Aprendiz Curioso'], [60, 'Pequeno Gênio'], [120, 'Super Gênio'], [200, 'Gênio Brilhante'], [350, 'Gênio Mestre']];
+
+/* ---------- ajudantes de perguntas ---------- */
+function numOpts(ans, k, min = 0, spread = 3) { const s = new Set([ans]); let g = 0; while (s.size < k && g++ < 200) { const c = ans + rand(-spread, spread); if (c >= min) s.add(c); } let x = ans + 1; while (s.size < k) s.add(x++); return shuffle([...s]); }
+function letterOpts(ans, k, pool = ALPHA) { return shuffle([ans, ...sample(pool.filter(x => x !== ans), k - 1)]); }
+const optsOf = (arr, cls) => arr.map(v => ({ v, label: esc(v), cls }));
+function groupObjs(n, e) { let out = '', i = 0; while (i < n) { const k = Math.min(5, n - i); out += `<span class="grp">${e.repeat(k)}</span>`; i += k; } return `<div class="objs ${n > 10 ? 'sm' : ''}">${out}</div>`; }
+const art = cor => 'a cor ' + cor;
+
+/* =========================================================
+   DESENHOS PARA COLORIR (originais)
+   ========================================================= */
+const PAGES = [
+  { id: 'casa', n: 'Casinha', e: '🏠', svg: `<rect class="rg" x="0" y="236" width="300" height="64"/><circle class="rg" cx="250" cy="55" r="28"/><circle class="rg" cx="62" cy="60" r="18"/><circle class="rg" cx="86" cy="50" r="24"/><circle class="rg" cx="110" cy="62" r="18"/><rect class="rg" x="196" y="70" width="24" height="52"/><rect class="rg" x="60" y="130" width="180" height="108"/><polygon class="rg" points="40,136 150,56 260,136"/><rect class="rg" x="128" y="172" width="44" height="66" rx="4"/><rect class="rg" x="78" y="152" width="36" height="36"/><rect class="rg" x="186" y="152" width="36" height="36"/><circle cx="162" cy="208" r="4" fill="#1B2A4A"/>` },
+  { id: 'flor', n: 'Flor', e: '🌸', svg: `<rect class="rg" x="144" y="138" width="12" height="112"/><ellipse class="rg" cx="118" cy="212" rx="28" ry="11" transform="rotate(-30 118 212)"/><ellipse class="rg" cx="182" cy="192" rx="28" ry="11" transform="rotate(30 182 192)"/><circle class="rg" cx="190" cy="105" r="26"/><circle class="rg" cx="170" cy="139.6" r="26"/><circle class="rg" cx="130" cy="139.6" r="26"/><circle class="rg" cx="110" cy="105" r="26"/><circle class="rg" cx="130" cy="70.4" r="26"/><circle class="rg" cx="170" cy="70.4" r="26"/><circle class="rg" cx="150" cy="105" r="24"/><polygon class="rg" points="106,256 194,256 182,298 118,298"/><rect class="rg" x="98" y="244" width="104" height="16" rx="4"/><polygon class="rg" points="${starPts(45, 50, 18, 8)}"/><polygon class="rg" points="${starPts(258, 230, 15, 7)}"/>` },
+  { id: 'peixe', n: 'Peixinho', e: '🐟', svg: `<path class="rg" d="M38 300 Q26 262 42 232 Q56 262 52 300Z"/><path class="rg" d="M262 300 Q250 268 266 244 Q280 268 276 300Z"/><circle class="rg" cx="250" cy="60" r="11"/><circle class="rg" cx="268" cy="30" r="7"/><circle class="rg" cx="234" cy="92" r="6"/><polygon class="rg" points="108,112 150,62 186,108"/><polygon class="rg" points="128,192 152,230 176,190"/><polygon class="rg" points="72,150 18,104 32,150 18,196"/><ellipse class="rg" cx="145" cy="150" rx="88" ry="52"/><ellipse class="rg" cx="118" cy="150" rx="10" ry="46"/><ellipse class="rg" cx="152" cy="150" rx="10" ry="50"/><circle class="rg" cx="200" cy="138" r="13"/><circle cx="204" cy="138" r="5" fill="#1B2A4A"/><path d="M224 166 Q216 174 206 169" fill="none"/>` },
+  { id: 'foguete', n: 'Foguete', e: '🚀', svg: `<polygon class="rg" points="${starPts(52, 60, 20, 9)}"/><polygon class="rg" points="${starPts(252, 92, 15, 7)}"/><polygon class="rg" points="${starPts(244, 236, 13, 6)}"/><circle class="rg" cx="60" cy="226" r="26"/><polygon class="rg" points="128,240 150,294 172,240"/><polygon class="rg" points="116,186 78,252 116,240"/><polygon class="rg" points="184,186 222,252 184,240"/><rect class="rg" x="115" y="86" width="70" height="158" rx="10"/><path class="rg" d="M115 94 Q150 2 185 94 Z"/><circle class="rg" cx="150" cy="136" r="20"/><rect class="rg" x="115" y="188" width="70" height="16"/>` },
+];
+
+/* =========================================================
+   CATEGORIAS E ATIVIDADES
+   ========================================================= */
+const CATS = [
+  { id: 'letras', name: 'Mundo das Letras', emoji: '🔤', color: '#2F6FE4', sub: 'Letras, sílabas e palavras' },
+  { id: 'numeros', name: 'Mundo dos Números', emoji: '🔢', color: '#FF7A2B', sub: 'Contar, somar e formas' },
+  { id: 'memoria', name: 'Desafio da Memória', emoji: '🧠', color: '#22A863', sub: 'Pares, figuras e atenção' },
+  { id: 'desafios', name: 'Pequenos Desafios', emoji: '🧩', color: '#E09A00', sub: 'Padrões e lógica' },
+  { id: 'arte', name: 'Arte e Criatividade', emoji: '🎨', color: '#EE4F82', sub: 'Pintar, desenhar e cores' },
+];
+
+const ACTS = [
+  /* ----- LETRAS ----- */
+  { id: 'letras-alfabeto', cat: 'letras', name: 'Alfabeto Interativo', emoji: '🔤', type: 'game', noLevel: true, play: gameAlfabeto },
+  {
+    id: 'letras-inicial', cat: 'letras', name: 'Letra Inicial', emoji: '🍎', type: 'quiz',
+    gen(l) {
+      const w = pick(L_WORDS.filter(x => l >= 3 || !'HKWY'.includes(x.l)));
+      return { key: w.w, prompt: 'Com que letra começa?', say: `Com que letra começa ${w.w.toLowerCase()}?`, visual: `<div class="big-emoji">${w.e}</div><div class="word"><span class="gap">?</span>${w.w.slice(1)}</div>`, options: optsOf(letterOpts(w.l, l === 1 ? 3 : 4)), answer: w.l, hint: 'Fale a palavra bem devagar e escute o primeiro som.' };
+    }
+  },
+  {
+    id: 'letras-vogais', cat: 'letras', name: 'Vogais e Consoantes', emoji: '🔠', type: 'quiz',
+    gen(l) {
+      if (l === 3 && Math.random() < .5) {
+        const w = pick(SYLW), n = [...w.w].filter(c => VOW.includes(c)).length;
+        return { key: 'c' + w.w, prompt: 'Quantas vogais tem a palavra?', say: `Quantas vogais tem a palavra ${w.w.toLowerCase()}?`, visual: `<div class="big-emoji">${w.e}</div><div class="word">${w.w}</div>`, options: optsOf(numOpts(n, 4, 1, 2)), answer: n, hint: 'As vogais são A, E, I, O, U. Conte cada uma que aparecer!' };
+      }
+      const wantV = l === 1 || Math.random() < .5, k = l === 1 ? 3 : 4;
+      const ans = wantV ? pick(VOW) : pick(CONS), others = wantV ? sample(CONS, k - 1) : sample(VOW, k - 1);
+      return { key: ans + wantV, prompt: wantV ? 'Toque na VOGAL' : 'Toque na CONSOANTE', say: wantV ? 'Toque na vogal' : 'Toque na consoante', options: optsOf(shuffle([ans, ...others])), answer: ans, hint: wantV ? 'As vogais são: A, E, I, O, U.' : 'As vogais são A, E, I, O, U. A consoante é a letra que NÃO é vogal.' };
+    }
+  },
+  {
+    id: 'letras-silabas', cat: 'letras', name: 'Juntando Sílabas', emoji: '🧲', type: 'quiz',
+    gen(l) {
+      if (l === 3) {
+        const w = pick(SYLW), ans = w.p[0], set = new Set([ans]); let g = 0;
+        while (set.size < 4 && g++ < 100) set.add(pick(pick(SYLW).p));
+        return { key: 's' + w.w, prompt: 'Qual sílaba começa a palavra?', say: `Qual sílaba começa a palavra ${w.w.toLowerCase()}?`, visual: `<div class="big-emoji">${w.e}</div><div class="word">${w.w}</div>`, options: optsOf(shuffle([...set]), 'wide'), answer: ans, hint: 'Fale a palavra devagar, batendo palmas em cada pedacinho. Qual é o primeiro?' };
+      }
+      const c = pick(SYL_C), v = pick(VOW), ans = c + v, set = new Set([ans]); let g = 0;
+      while (set.size < (l === 1 ? 3 : 4) && g++ < 100) set.add(Math.random() < .5 ? c + pick(VOW) : pick(SYL_C) + v);
+      return { key: ans, prompt: 'Junte as letras', say: `Junte as letras ${c.toLowerCase()} e ${v.toLowerCase()}`, visual: `<div class="eq"><span class="lt-big">${c}</span>+<span class="lt-big">${v}</span>=<span class="gap">?</span></div>`, options: optsOf(shuffle([...set]), 'wide'), answer: ans, hint: `Procure a sílaba que começa com ${c} e termina com ${v}.` };
+    }
+  },
+  {
+    id: 'letras-completar', cat: 'letras', name: 'Complete a Palavra', emoji: '✏️', type: 'quiz',
+    gen(l) {
+      const pool = [...L_WORDS.map(x => ({ w: x.w, e: x.e })), ...SYLW].filter(x => plain(x.w) && x.w.length >= 3 && (l > 1 || x.w.length <= 5));
+      const w = pick(pool);
+      let idxs = [...w.w].map((c, i) => i).filter(i => l === 1 ? VOW.includes(w.w[i]) && i > 0 : i > 0 || l === 3);
+      if (!idxs.length) idxs = [1];
+      const i = pick(idxs), ans = w.w[i];
+      const pool2 = VOW.includes(ans) && l < 3 ? VOW : ALPHA;
+      return { key: w.w + i, prompt: 'Qual letra está faltando?', say: `Qual letra está faltando em ${w.w.toLowerCase()}?`, visual: `<div class="big-emoji">${w.e}</div><div class="word">${w.w.slice(0, i)}<span class="gap">?</span>${w.w.slice(i + 1)}</div>`, options: optsOf(letterOpts(ans, l === 1 ? 3 : 4, pool2)), answer: ans, hint: 'Fale a palavra bem devagar e escute cada som.' };
+    }
+  },
+  {
+    id: 'letras-montar', cat: 'letras', name: 'Monte a Palavra', emoji: '🧱', type: 'quiz',
+    gen(l) {
+      const w = pick(SYLW.filter(x => l === 1 ? x.p.length === 2 : l === 2 ? x.p.length <= 3 : x.p.length === 3));
+      const btns = [...w.p];
+      if (l === 3) { let d, g = 0; do { d = pick(pick(SYLW).p); } while (w.p.includes(d) && g++ < 50); btns.push(d); }
+      return { key: w.w, kind: 'build', prompt: 'Monte a palavra', say: `Monte a palavra ${w.w.toLowerCase()}`, visual: `<div class="big-emoji">${w.e}</div>`, parts: w.p, btns: shuffle(btns), hint: `Fale devagar: ${w.p.join(' - ').toLowerCase()}. Toque nos pedacinhos nessa ordem.` };
+    }
+  },
+  /* ----- NÚMEROS ----- */
+  {
+    id: 'numeros-contar', cat: 'numeros', name: 'Vamos Contar', emoji: '🖐️', type: 'quiz',
+    gen(l) {
+      const n = l === 1 ? rand(1, 5) : l === 2 ? rand(3, 10) : rand(8, 20), e = pick(OBJ);
+      return { key: 'n' + n, prompt: 'Quantos tem?', say: 'Quantos tem? Conte com o dedinho!', visual: groupObjs(n, e), options: optsOf(numOpts(n, l === 1 ? 3 : 4, 1, l === 3 ? 3 : 2)), answer: n, hint: n > 5 ? 'Cada grupinho branco tem até 5. Conte os grupos de 5 e depois o resto.' : 'Toque em cada figura com o dedo e conte em voz alta.' };
+    }
+  },
+  {
+    id: 'numeros-somar', cat: 'numeros', name: 'Somar é Fácil', emoji: '➕', type: 'quiz',
+    gen(l) {
+      let a, b;
+      if (l === 1) { a = rand(1, 4); b = rand(1, 5 - a); } else if (l === 2) { a = rand(1, 9); b = rand(1, 10 - a); } else { a = rand(5, 15); b = rand(1, 20 - a); }
+      const s = a + b, e = pick(OBJ);
+      const vis = s <= 10 ? `<div class="eq col">${groupObjs(a, e)}<span>+</span>${groupObjs(b, e)}</div><div class="eq">${a} + ${b} = <span class="gap">?</span></div>` : `<div class="eq big">${a} + ${b} = <span class="gap">?</span></div>`;
+      return { key: a + '+' + b, prompt: 'Quanto é?', say: `Quanto é ${a} mais ${b}?`, visual: vis, options: optsOf(numOpts(s, l === 1 ? 3 : 4, 0, 3)), answer: s, hint: s <= 10 ? 'Conte todas as figuras juntas!' : `Guarde o ${a} na cabeça e conte mais ${b} nos dedos.` };
+    }
+  },
+  {
+    id: 'numeros-subtrair', cat: 'numeros', name: 'Quantos Sobram?', emoji: '➖', type: 'quiz',
+    gen(l) {
+      let a, b;
+      if (l === 1) { a = rand(2, 5); b = rand(1, a - 1); } else if (l === 2) { a = rand(4, 10); b = rand(1, a - 1); } else { a = rand(10, 20); b = rand(2, 9); }
+      const r = a - b, e = pick(OBJ);
+      let vis;
+      if (a <= 10) { let s = ''; for (let i = 0; i < a; i++) s += `<span class="${i >= a - b ? 'gone' : ''}">${e}</span>`; vis = `<div class="objs">${s}</div><div class="eq">${a} − ${b} = <span class="gap">?</span></div>`; }
+      else vis = `<div class="eq big">${a} − ${b} = <span class="gap">?</span></div>`;
+      return { key: a + '-' + b, prompt: 'Quantos sobram?', say: `Quanto é ${a} menos ${b}?`, visual: vis, options: optsOf(numOpts(r, l === 1 ? 3 : 4, 0, 3)), answer: r, hint: a <= 10 ? 'Conte só as figuras que NÃO foram riscadas.' : `Comece no ${a} e volte ${b} nos dedos.` };
+    }
+  },
+  {
+    id: 'numeros-comparar', cat: 'numeros', name: 'Mais ou Menos', emoji: '⚖️', type: 'quiz',
+    gen(l) {
+      const more = l === 1 || Math.random() < .5;
+      if (l < 3) {
+        const max = l === 1 ? 6 : 10, a = rand(1, max); let b; do { b = rand(1, max); } while (b === a);
+        const e = pick(OBJ), ans = more ? (a > b ? 0 : 1) : (a < b ? 0 : 1);
+        return { key: a + 'c' + b + more, prompt: more ? 'Qual grupo tem MAIS?' : 'Qual grupo tem MENOS?', say: more ? 'Qual grupo tem mais?' : 'Qual grupo tem menos?', options: [{ v: 0, label: groupObjs(a, e), cls: 'grpopt' }, { v: 1, label: groupObjs(b, e), cls: 'grpopt' }], answer: ans, hint: 'Conte as figuras de cada grupo e compare.' };
+      }
+      const set = new Set(); while (set.size < 3) set.add(rand(10, 99));
+      const arr = [...set], ans = more ? Math.max(...arr) : Math.min(...arr);
+      return { key: arr.join(), prompt: more ? 'Qual número é o MAIOR?' : 'Qual número é o MENOR?', say: more ? 'Qual número é o maior?' : 'Qual número é o menor?', options: optsOf(arr), answer: ans, hint: 'Olhe primeiro o algarismo da esquerda: ele vale mais (são as dezenas).' };
+    }
+  },
+  {
+    id: 'numeros-formas', cat: 'numeros', name: 'Formas Geométricas', emoji: '🔷', type: 'quiz',
+    gen(l) {
+      const cols = shuffle(SHCOL);
+      if (l === 3 && Math.random() < .4) {
+        const opts = shuffle(SHAPES.filter(s => ['tri', 'quad', 'pen', 'hex'].includes(s.id))), ans = pick(opts);
+        return { key: 'lados' + ans.id, prompt: `Qual forma tem ${ans.sides} lados?`, say: `Qual forma tem ${ans.sides} lados?`, options: opts.map((s, i) => ({ v: s.id, label: shapeSVG(s, cols[i]) })), answer: ans.id, hint: 'Conte os lados de cada forma com o dedo.' };
+      }
+      const pool = l === 1 ? SHAPES.slice(0, 4) : l === 2 ? SHAPES.slice(0, 7) : SHAPES;
+      const ans = pick(pool), opts = shuffle([ans, ...sample(pool.filter(s => s !== ans), l === 1 ? 2 : 3)]);
+      return { key: ans.id, prompt: `Toque ${ans.a} ${ans.n.toUpperCase()}`, say: `Toque ${ans.a} ${ans.n}`, options: opts.map((s, i) => ({ v: s.id, label: shapeSVG(s, cols[i]) })), answer: ans.id, hint: ans.h };
+    }
+  },
+  {
+    id: 'numeros-sequencia', cat: 'numeros', name: 'Qual Número Falta?', emoji: '🔢', type: 'quiz',
+    gen(l) {
+      let step, start, dir = 1;
+      if (l === 1) { step = 1; start = rand(1, 6); }
+      else if (l === 2) { step = pick([1, 2]); dir = Math.random() < .3 ? -1 : 1; start = dir > 0 ? rand(1, 20) : rand(8, 30); }
+      else { step = pick([2, 5, 10]); start = step * rand(0, 5); }
+      const seq = [0, 1, 2, 3].map(i => start + dir * step * i), pos = l === 3 ? rand(1, 3) : 3, ans = seq[pos];
+      const cand = shuffle([ans + step, ans - step, ans + 1, ans - 1, ans + 2].filter(x => x >= 0 && x !== ans));
+      const opts = shuffle([ans, ...[...new Set(cand)].slice(0, 3)]);
+      return { key: seq.join() + pos, prompt: 'Qual número falta?', say: 'Qual número falta na sequência?', visual: `<div class="eq">${seq.map((x, i) => i === pos ? '<span class="gap">?</span>' : `<span class="lt-big">${x}</span>`).join('')}</div>`, options: optsOf(opts), answer: ans, hint: `Os números ${dir > 0 ? 'aumentam' : 'diminuem'} de ${step} em ${step}.` };
+    }
+  },
+  /* ----- MEMÓRIA ----- */
+  { id: 'memoria-pares', cat: 'memoria', name: 'Encontre os Pares', emoji: '🃏', type: 'game', play: gamePares },
+  {
+    id: 'memoria-figuras', cat: 'memoria', name: 'Memorize as Figuras', emoji: '👀', type: 'quiz',
+    gen(l) {
+      const k = l === 1 ? 2 : l === 2 ? 3 : 4, items = sample(MEMO, k), rest = MEMO.filter(x => !items.includes(x)), not = l === 3 && Math.random() < .5;
+      let ans, opts;
+      if (!not) { ans = pick(items); opts = shuffle([ans, ...sample(rest, l === 1 ? 2 : 3)]); }
+      else { ans = pick(rest); opts = shuffle([ans, ...sample(items, 3)]); }
+      return { key: items.join(), memorize: items, secs: 2 + k, prompt: not ? 'Qual figura NÃO apareceu?' : 'Qual destas figuras você viu?', say: not ? 'Qual figura não apareceu?' : 'Qual destas figuras você viu?', options: opts.map(v => ({ v, label: v })), answer: ans, hint: 'Feche os olhos e tente lembrar do quadro com as figuras.' };
+    }
+  },
+  {
+    id: 'memoria-diferente', cat: 'memoria', name: 'Encontre o Diferente', emoji: '🔍', type: 'quiz',
+    gen(l) {
+      const [a, b] = shuffle(pick(DIFF[l])), cols = l === 1 ? 3 : l === 2 ? 4 : 5, n = cols * cols, d = rand(0, n - 1);
+      const options = []; for (let i = 0; i < n; i++) options.push({ v: i, label: i === d ? b : a });
+      return { key: a + b + d, prompt: 'Encontre o diferente!', say: 'Encontre a figura diferente!', layout: 'grid', cols, options, answer: d, hint: 'Olhe uma linha de cada vez, bem devagar.' };
+    }
+  },
+  /* ----- DESAFIOS ----- */
+  {
+    id: 'desafios-padrao', cat: 'desafios', name: 'Complete o Padrão', emoji: '🔁', type: 'quiz',
+    gen(l) {
+      const unit = pick(UNITS[l]), set = shuffle(pick(PAT_SETS)), map = {};
+      [...new Set(unit)].forEach((ch, i) => map[ch] = set[i]);
+      const L = unit.length * 2 + rand(1, unit.length), seq = [];
+      for (let i = 0; i < L; i++) seq.push(map[unit[i % unit.length]]);
+      const ans = seq[L - 1]; let opts = [...new Set(Object.values(map))];
+      const extra = set.filter(x => !opts.includes(x));
+      while (opts.length < (l === 1 ? 3 : 4) && extra.length) opts.push(extra.shift());
+      return { key: unit + seq.join(''), prompt: 'O que vem depois?', say: 'Descubra o padrão. O que vem depois?', visual: `<div class="pat">${seq.slice(0, -1).map(x => `<span>${x}</span>`).join('')}<span class="gap">?</span></div>`, options: shuffle(opts).map(v => ({ v, label: v })), answer: ans, hint: `O padrão que se repete é: ${unit.split('').map(c => map[c]).join(' ')}` };
+    }
+  },
+  {
+    id: 'desafios-intruso', cat: 'desafios', name: 'Qual Não Combina?', emoji: '🤔', type: 'quiz',
+    gen(l) {
+      const [g, o] = sample(GROUPS, 2), k = l === 1 ? 3 : 4, items = sample(g.i, k), odd = pick(o.i);
+      return { key: g.n + odd + items.join(), prompt: 'Qual não combina?', say: 'Qual figura não combina com as outras?', options: shuffle([...items, odd]).map(v => ({ v, label: v })), answer: odd, hint: `${k} figuras são ${g.n}. Qual é diferente?` };
+    }
+  },
+  {
+    id: 'desafios-diferencas', cat: 'desafios', name: 'O Que Mudou?', emoji: '🕵️', type: 'quiz',
+    gen(l) {
+      const cols = l === 1 ? 2 : l === 2 ? 3 : 4, n = cols * cols, pool = sample(MEMO, n + 1), left = pool.slice(0, n), d = rand(0, n - 1), right = [...left];
+      right[d] = pool[n];
+      return { key: right.join(), prompt: 'O que mudou?', say: 'Compare os dois quadros. Toque no que mudou no quadro 2.', visual: `<div class="lbl">Quadro 1</div><div class="boards"><div class="mini" style="--cols:${cols}">${left.map(x => `<span>${x}</span>`).join('')}</div></div><div class="lbl" style="margin-top:12px">Quadro 2: toque no que mudou 👇</div>`, layout: 'grid', cols, options: right.map((v, i) => ({ v: i, label: v })), answer: d, hint: 'Compare cada figura do Quadro 1 com a que está no mesmo lugar no Quadro 2.' };
+    }
+  },
+  { id: 'desafios-quebra', cat: 'desafios', name: 'Quebra-Cabeça', emoji: '🧩', type: 'game', play: gameQuebra },
+  /* ----- ARTE ----- */
+  { id: 'arte-desenho', cat: 'arte', name: 'Desenho Livre', emoji: '🖍️', type: 'game', noLevel: true, play: gameDesenho },
+  { id: 'arte-colorir', cat: 'arte', name: 'Livro de Colorir', emoji: '🖌️', type: 'game', noLevel: true, play: gameColorir },
+  {
+    id: 'arte-cores', cat: 'arte', name: 'Cores', emoji: '🌈', type: 'quiz',
+    gen(l) {
+      const sw = c => `<span class="swatch" style="background:${c.c}"></span>`;
+      if (l > 1 && Math.random() < (l === 2 ? .4 : .7)) {
+        const [e, cn] = pick(OBJCOL), ans = COLORS.find(c => c.n === cn), opts = shuffle([ans, ...sample(COLORS.filter(c => c.n !== cn), 3)]);
+        return { key: e, prompt: 'De que cor é?', say: 'De que cor é esta figura?', visual: `<div class="big-emoji">${e}</div>`, options: opts.map(c => ({ v: c.n, label: sw(c), cls: 'sw' })), answer: cn, hint: 'Pense: de que cor ela é de verdade?' };
+      }
+      const pool = COLORS.slice(0, l === 1 ? 4 : 8), ans = pick(pool), opts = shuffle([ans, ...sample(pool.filter(c => c !== ans), l === 1 ? 2 : 3)]);
+      return { key: ans.n, prompt: `Toque na cor ${ans.n.toUpperCase()}`, say: `Toque na cor ${ans.n}`, options: opts.map(c => ({ v: c.n, label: sw(c), cls: 'sw' })), answer: ans.n, hint: `Procure com calma ${art(ans.n)}.` };
+    }
+  },
+];
+const catOf = a => CATS.find(c => c.id === a.cat);
+
+/* ---------- níveis ---------- */
+function baseLevel() { const a = (S.child && S.child.age) || 6; return a <= 5 ? 1 : a <= 7 ? 2 : 3; }
+function levelFor(act) { return Math.max(1, Math.min(3, baseLevel() + (S.levels[act.id] || 0))); }
+function titleFor(stars) { let t = TITLES[0], nx = null; for (let i = 0; i < TITLES.length; i++) { if (stars >= TITLES[i][0]) { t = TITLES[i]; nx = TITLES[i + 1] || null; } } return { name: t[1], from: t[0], next: nx }; }
+
+/* =========================================================
+   ACESSO (venda pela Greenn)
+   Os pais entram com e-mail e senha (Supabase, mesmo projeto do Lumi Foco).
+   A Greenn avisa o servidor quando a compra é aprovada (função pg-greenn-webhook),
+   e o app libera o acesso vitalício para o e-mail que comprou.
+   Deixe supabaseUrl vazio para usar o app sem login (modo livre).
+   ========================================================= */
+const CONFIG = {
+  supabaseUrl: 'https://cycewpzileanvxbiipyj.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5Y2V3cHppbGVhbnZ4YmlpcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNDMxMTcsImV4cCI6MjExMTkxOTExN30.q-fVQ_sclfWbyL3IqEFp-3OGN7cnDEXxpWnIbMvVbKY', // chave pública "anon" (feita para ficar no app)
+  checkout: '',          // link do checkout da oferta na Greenn (R$ 49,90)
+  price: 'R$ 49,90',
+  suporte: '',           // contato de suporte mostrado na tela de login (ex.: WhatsApp ou e-mail)
+};
+const CLOUD = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
+const ACC_KEY = 'pequenos-genios-acesso';
+let SB = null;
+const ACC = { user: null, ok: !CLOUD, admin: false, offline: false };
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); }); }
+function traduz(e) {
+  const m = String((e && e.message) || e || '').toLowerCase();
+  if (m.includes('invalid login')) return 'E-mail ou senha incorretos.';
+  if (m.includes('not confirmed')) return 'Confirme seu e-mail pelo link que enviamos e tente de novo.';
+  if (m.includes('already registered') || m.includes('already been registered')) return 'Já existe uma conta com este e-mail. Toque em "Entrar".';
+  if (m.includes('password')) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if (m.includes('rate limit')) return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
+  return 'Não foi possível conectar. Verifique a internet e tente de novo.';
+}
+async function checkAccess(u) {
+  ACC.user = u; ACC.offline = false;
+  const email = u.email.toLowerCase();
+  const { data, error } = await SB.from('compras_pequenos_genios').select('ativo').eq('email', email).maybeSingle();
+  if (error) throw error;
+  const adm = await SB.rpc('sou_admin');
+  ACC.admin = !adm.error && adm.data === true;
+  ACC.ok = ACC.admin || !!(data && data.ativo);
+  try { localStorage.setItem(ACC_KEY, JSON.stringify({ email, ok: ACC.ok, t: Date.now() })); } catch (e) { }
+}
+function offlineAccess() {
+  try { const c = JSON.parse(localStorage.getItem(ACC_KEY)); if (c && c.ok) { ACC.user = { email: c.email }; ACC.ok = true; ACC.offline = true; return true; } } catch (e) { }
+  return false;
+}
+async function boot() {
+  if (!CLOUD) return route();
+  app.innerHTML = `<main class="screen center" style="padding-top:60px"><div class="bounce">${mascot(120)}</div><p class="muted">Carregando...</p></main>`;
+  try {
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+    SB = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+    const { data } = await SB.auth.getSession();
+    if (data.session) await checkAccess(data.session.user);
+  } catch (e) { offlineAccess(); }
+  route();
+}
+async function signOut() {
+  try { if (SB) await SB.auth.signOut(); } catch (e) { }
+  Object.assign(ACC, { user: null, ok: false, admin: false, offline: false });
+  try { localStorage.removeItem(ACC_KEY); } catch (e) { }
+  parentOk = false; go('#/');
+}
+function buyButton(cls = 'btn y full') {
+  return CONFIG.checkout ? `<a class="${cls}" href="${esc(CONFIG.checkout)}" target="_blank" rel="noopener">🛒 Comprar o Pequenos Gênios por ${CONFIG.price}</a>` : '';
+}
+function pwInput(id, auto) { return `<div style="position:relative"><input class="inp" id="${id}" type="password" minlength="6" autocomplete="${auto}" style="padding-right:96px"><button type="button" class="tool" id="${id}-eye" style="position:absolute;right:6px;top:6px;box-shadow:none;background:#EEF2FA">👁️ Ver</button></div>`; }
+function bindEye(id) { const b = $('#' + id + '-eye'), i = $('#' + id); b.onclick = () => { const show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? '🙈 Ocultar' : '👁️ Ver'; }; }
+function renderAuth(mode = 'in', note = '') {
+  const up = mode === 'up';
+  app.innerHTML = `<main class="screen">
+    <div class="center bounce" style="display:block">${mascot(110)}</div>
+    <h1 class="ttl">Pequenos Gênios</h1><p class="slogan">Área para pais e responsáveis</p>
+    ${note ? `<div class="panel center" style="background:#DFF7EA">${note}</div>` : ''}
+    <div class="panel">
+      <div class="tabs"><button class="tab ${up ? '' : 'sel'}" id="t-in">Entrar</button><button class="tab ${up ? 'sel' : ''}" id="t-up">Criar conta</button></div>
+      <p class="muted">${up ? 'Já comprou? Crie sua conta com <b>o mesmo e-mail que você usou na compra</b>.' : 'Entre com o e-mail que você usou na compra.'}</p>
+      <form id="af">
+        <label class="field"><span>E-mail</span><input class="inp" id="am" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Senha${up ? ' (mínimo 6 caracteres)' : ''}</span>${pwInput('ap', up ? 'new-password' : 'current-password')}</label>
+        <p id="aerr" role="alert" style="color:#C62828;font-weight:800;min-height:1em"></p>
+        <button class="btn g full" id="ab">${up ? 'Criar conta e entrar' : 'Entrar'}</button>
+      </form>
+      ${up ? '<p class="muted">Ao criar a conta você concorda com os Termos de Uso e a Política de Privacidade.</p>' : `<p class="muted">Esqueceu a senha? ${CONFIG.suporte ? 'Fale com o suporte: <b>' + esc(CONFIG.suporte) + '</b>' : 'Fale com o suporte pelo contato que veio no e-mail da compra.'}</p>`}
+    </div>
+    ${CONFIG.checkout ? `<div class="panel center"><p class="muted" style="margin-top:0">Ainda não tem o app?</p>${buyButton()}<p class="muted">Pagamento único, acesso vitalício.</p></div>` : ''}
+  </main>`;
+  $('#t-in').onclick = () => renderAuth('in'); $('#t-up').onclick = () => renderAuth('up');
+  bindEye('ap');
+  $('#af').onsubmit = async ev => {
+    ev.preventDefault();
+    const e = $('#am').value.trim().toLowerCase(), p = $('#ap').value, err = $('#aerr'), b = $('#ab');
+    err.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Digite um e-mail válido.'; return; }
+    if (p.length < 6) { err.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+    if (!SB) { err.textContent = 'Sem conexão. Verifique a internet e abra o app de novo.'; return; }
+    b.disabled = true;
+    try {
+      let user;
+      if (up) {
+        const { data, error } = await SB.auth.signUp({ email: e, password: p, options: { emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (!data.session) { err.textContent = 'Enviamos um e-mail de confirmação. Abra o link e depois toque em "Entrar".'; b.disabled = false; return; }
+        user = data.user;
+      } else {
+        const { data, error } = await SB.auth.signInWithPassword({ email: e, password: p });
+        if (error) throw error;
+        user = data.user;
+      }
+      await checkAccess(user);
+      if (ACC.ok) { sfx.win(); confetti(); }
+      go('#/');
+    } catch (x) { err.textContent = traduz(x); b.disabled = false; }
+  };
+}
+function renderNoPurchase() {
+  app.innerHTML = `<main class="screen center">
+    <div style="margin-top:10px">${mascot(110)}</div>
+    <div class="panel center"><h2>Quase lá!</h2>
+      <p>Ainda não encontramos uma compra para<br><b>${esc(ACC.user.email)}</b></p>
+      <p class="muted">Se você acabou de pagar, a liberação pode levar alguns minutos. Pix e cartão costumam ser liberados rápido. Confira se usou <b>este mesmo e-mail</b> na compra.</p>
+      <div class="row" style="flex-direction:column"><button class="btn g full" id="chk">🔄 Já comprei, verificar de novo</button>${buyButton()}<button class="btn w full" id="out">Sair e entrar com outro e-mail</button></div>
+    </div></main>`;
+  $('#chk').onclick = async () => {
+    $('#chk').disabled = true;
+    try { await checkAccess(ACC.user); } catch (e) { toast('Sem conexão. Tente de novo.'); }
+    if (ACC.ok) { sfx.win(); confetti(70); toast('Acesso liberado! Bem-vindo 🎉'); go('#/'); }
+    else { toast('Ainda não encontramos a compra. Tente em alguns minutos.'); $('#chk').disabled = false; }
+  };
+  $('#out').onclick = signOut;
+}
+async function renderThanks() {
+  if (ACC.user && !ACC.ok && SB) { try { await checkAccess(ACC.user); } catch (e) { } }
+  if (ACC.ok) { sfx.win(); confetti(70); toast('Compra confirmada! Bem-vindo 🎉'); return go('#/'); }
+  if (ACC.user) return renderNoPurchase();
+  renderAuth('up', '<div style="font-size:40px">🎉</div><b style="font-size:19px">Obrigado pela compra!</b><p class="muted" style="margin-bottom:0">Agora crie sua conta com <b>o mesmo e-mail que você usou na compra</b> para liberar o app.</p>');
+}
+
+/* =========================================================
+   ROTEADOR
+   ========================================================= */
+const app = $('#app');
+let parentOk = false;
+window.addEventListener('hashchange', route);
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+function route() {
+  clearTimers(); window.scrollTo(0, 0);
+  const parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
+  onLimit = false;
+  if (parts[0] !== 'pais') { parentOk = false; gateMode = null; gateReset = false; }
+  if (CLOUD && parts[0] === 'obrigado') return renderThanks();
+  if (CLOUD && !ACC.ok) return ACC.user ? renderNoPurchase() : renderAuth('in');
+  if (!S.child && parts[0] !== 'pais') return renderWelcome();
+  if (parts[0] !== 'pais' && limitReached()) return renderLimit();
+  switch (parts[0]) {
+    case 'cat': return renderCat(parts[1]);
+    case 'play': return startActivity(parts[1]);
+    case 'conquistas': return renderAch();
+    case 'pais': return renderParents(parts[1] || 'progresso');
+    default: return renderHome();
+  }
+}
+function topbar(title, back = '#/', color) {
+  return `<header class="top" style="--c:${color || 'var(--blue)'}">${back ? `<a class="back" href="${back}" aria-label="Voltar">‹</a>` : `<span class="logo-mini">${mascot(36)}</span>`}<h1>${title}</h1><a class="pill" href="#/conquistas" aria-label="Minhas estrelas">⭐ <b id="starCount">${S.stars}</b></a></header>`;
+}
+
+/* ---------- boas-vindas (primeiro uso) ---------- */
+function renderWelcome() {
+  let age = null, av = AVATARS[0];
+  app.innerHTML = `<main class="screen">
+    <div class="center bounce" style="display:block">${mascot(130)}</div>
+    <h1 class="ttl">Pequenos Gênios</h1>
+    <p class="slogan">Aprender brincando é descobrir um mundo de possibilidades!</p>
+    <div class="panel">
+      <h2>Olá! Eu sou o Gênio. Vamos nos conhecer?</h2>
+      <label class="field"><span>Como a criança gosta de ser chamada? (opcional, pode ser um apelido)</span><input class="inp" id="nm" maxlength="20" placeholder="Ex.: Lulu" autocomplete="off"></label>
+      <div class="field"><span>Idade</span><div class="chips" id="ages">${[4, 5, 6, 7, 8].map(a => `<button class="chip" data-age="${a}">${a} anos</button>`).join('')}</div></div>
+      <div class="field"><span>Escolha um amiguinho</span><div class="chips" id="avs">${AVATARS.map((a, i) => `<button class="chip ${i ? '' : 'sel'}" data-av="${a}">${a}</button>`).join('')}</div></div>
+      <p class="muted">🔒 Essas informações ficam guardadas só neste aparelho.</p>
+      <button class="btn g full" id="go">Começar a aventura! 🚀</button>
+    </div></main>`;
+  $$('#ages .chip').forEach(b => b.onclick = () => { age = +b.dataset.age; $$('#ages .chip').forEach(x => x.classList.toggle('sel', x === b)); sfx.tap(); });
+  $$('#avs .chip').forEach(b => b.onclick = () => { av = b.dataset.av; $$('#avs .chip').forEach(x => x.classList.toggle('sel', x === b)); sfx.tap(); });
+  $('#go').onclick = () => {
+    if (!age) { toast('Escolha a idade da criança 🙂'); return; }
+    S.child = { name: $('#nm').value.trim().slice(0, 20), age, avatar: av }; save();
+    sfx.win(); confetti(); go('#/');
+  };
+}
+
+/* ---------- início ---------- */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; const b = $('#install'); if (b) b.hidden = false; });
+function nextActivity() {
+  const order = []; const max = Math.max(...CATS.map(c => ACTS.filter(a => a.cat === c.id).length));
+  for (let i = 0; i < max; i++) CATS.forEach(c => { const a = ACTS.filter(x => x.cat === c.id)[i]; if (a) order.push(a); });
+  return order.find(a => !S.medals[a.id]) || order[(S.history.length * 7) % order.length];
+}
+function renderHome() {
+  const name = S.child.name || 'Pequeno Gênio';
+  const medals = Object.keys(S.medals).length, plays = Object.values(S.stats).reduce((s, x) => s + x.plays, 0);
+  const nx = nextActivity();
+  app.innerHTML = topbar('Pequenos Gênios', null) + `<main class="screen">
+    <div class="hello"><div class="bounce">${mascot(96)}</div><div class="bubble">Olá, ${esc(name)}! ${S.child.avatar}<br>Vamos aprender brincando?</div></div>
+    <div class="stats"><a class="stat" href="#/conquistas"><b>⭐ ${S.stars}</b><span>Estrelas</span></a><a class="stat" href="#/conquistas"><b>🏅 ${medals}</b><span>Medalhas</span></a><div class="stat"><b>🎯 ${plays}</b><span>Atividades</span></div></div>
+    <a class="next" href="#/play/${nx.id}"><span class="ic">${nx.emoji}</span><div><small>Sua próxima aventura</small><h3>${nx.name}</h3></div><span class="go">Jogar ▶</span></a>
+    <div class="cats">${CATS.map(c => { const acts = ACTS.filter(a => a.cat === c.id), done = acts.filter(a => S.medals[a.id]).length; return `<a class="cat" href="#/cat/${c.id}" style="--c:${c.color}"><span class="ic">${c.emoji}</span><div><h2>${c.name}</h2><p>${c.sub}</p><div class="bar"><i style="width:${Math.round(done / acts.length * 100)}%"></i></div></div></a>`; }).join('')}
+      <a class="cat" href="#/conquistas" style="--c:#6C4BD8"><span class="ic">🏆</span><div><h2>Minhas Conquistas</h2><p>${titleFor(S.stars).name}</p><div class="bar"><i style="width:${Math.round(medals / ACTS.length * 100)}%"></i></div></div></a>
+    </div>
+    <div class="links"><button class="btn y sm" id="install" ${deferredInstall ? '' : 'hidden'}>📲 Instalar app</button><a class="btn w sm" href="#/pais">👨‍👩‍👧 Área dos pais</a></div>
+  </main>`;
+  $('#install').onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) { } deferredInstall = null; $('#install').hidden = true; };
+}
+
+/* ---------- categoria ---------- */
+function renderCat(id) {
+  const c = CATS.find(x => x.id === id); if (!c) return go('#/');
+  const acts = ACTS.filter(a => a.cat === id);
+  app.innerHTML = topbar(c.name, '#/', c.color) + `<main class="screen"><div class="acts">${acts.map(a => {
+    const st = S.stats[a.id];
+    return `<a class="act" href="#/play/${a.id}">${S.medals[a.id] ? '<span class="medal">🏅</span>' : ''}<div class="ic">${a.emoji}</div><h3>${a.name}</h3>${a.noLevel ? (st ? `<span class="lvl">Feito ${st.plays}x</span>` : '<span class="lvl">Novo!</span>') : `<span class="lvl">Nível ${levelFor(a)}</span>`}</a>`;
+  }).join('')}</div></main>`;
+  say(c.name);
+}
+
+/* =========================================================
+   MOTOR DAS ATIVIDADES
+   ========================================================= */
+function startActivity(id) {
+  const act = ACTS.find(a => a.id === id); if (!act) return go('#/');
+  const ctx = {
+    act, cat: catOf(act), lvl: levelFor(act),
+    complete(c, t) { addStars(c); renderEnd(act, c, t, finishActivity(act, c, t)); },
+    reward(c, t) { addStars(c); return finishActivity(act, c, t); },
+  };
+  if (act.type === 'quiz') playQuiz(act, ctx); else act.play(ctx);
+}
+function finishActivity(act, correct, total) {
+  const st = S.stats[act.id] || (S.stats[act.id] = { plays: 0, correct: 0, total: 0, best: 0 });
+  st.plays++; st.correct += correct; st.total += total; st.best = Math.max(st.best, correct);
+  S.history.unshift({ d: Date.now(), a: act.id, c: correct, t: total }); S.history = S.history.slice(0, 200);
+  let newMedal = false, levelUp = false;
+  if (correct >= Math.ceil(total * .8) && !S.medals[act.id]) { S.medals[act.id] = Date.now(); newMedal = true; }
+  if (correct === total && !act.noLevel && levelFor(act) < 3) { S.levels[act.id] = (S.levels[act.id] || 0) + 1; levelUp = true; }
+  save(); return { newMedal, levelUp };
+}
+function renderEnd(act, correct, total, res) {
+  const c = catOf(act);
+  const msg = correct === total ? 'Incrível! Você é um Pequeno Gênio!' : correct >= Math.ceil(total * .6) ? 'Muito bem! Mandou bem!' : 'Você conseguiu! Vamos treinar mais?';
+  app.innerHTML = topbar(act.name, '#/cat/' + c.id, c.color) + `<main class="screen play end">
+    <div class="bounce">${mascot(130)}</div><h2>${msg}</h2>
+    <div class="starsrow">${'⭐'.repeat(correct)}${'<span style="opacity:.2">⭐</span>'.repeat(total - correct)}</div>
+    <p class="muted">Você ganhou ${correct} estrela${correct === 1 ? '' : 's'}!</p>
+    ${res.newMedal ? `<div class="panel center"><div style="font-size:60px">🏅</div><b style="font-size:20px">Nova medalha: ${act.name}!</b></div>` : ''}
+    ${res.levelUp ? '<p class="muted">🚀 Você subiu de nível! Na próxima vez o desafio fica um pouquinho mais difícil.</p>' : ''}
+    <div class="row"><button class="btn g" id="again">🔁 Jogar de novo</button><a class="btn w" href="#/cat/${c.id}">Outras atividades</a></div></main>`;
+  $('#again').onclick = () => startActivity(act.id);
+  sfx.win(); if (correct >= Math.ceil(total * .6)) confetti(res.newMedal ? 70 : 35);
+  later(() => say(msg), 400);
+}
+
+function playQuiz(act, ctx) {
+  const N = 5, used = new Set(); let round = 0, first = 0, tried = false, locked = false;
+  const shell = inner => { app.innerHTML = topbar(act.name, '#/cat/' + ctx.cat.id, ctx.cat.color) + `<main class="screen play">${dots()}${inner}</main>`; };
+  const dots = () => `<div class="dots">${Array.from({ length: N }, (_, i) => `<i class="${i < round ? 'on' : i === round ? 'cur' : ''}"></i>`).join('')}</div>`;
+  function next() {
+    if (round >= N) return renderEnd(act, first, N, finishActivity(act, first, N));
+    let q, g = 0; do { q = act.gen(ctx.lvl); } while (used.has(q.key) && ++g < 40);
+    used.add(q.key); tried = false; locked = false;
+    if (q.memorize) showMemo(q); else ask(q);
+  }
+  function showMemo(q) {
+    shell(`<div class="prompt"><span>Memorize as figuras!</span></div><div class="memo">${q.memorize.map(x => `<span>${x}</span>`).join('')}</div><div class="count" id="cd"></div>`);
+    say('Memorize as figuras!');
+    let left = q.secs;
+    const tick = () => { if (left <= 0) return ask(q); $('#cd').textContent = `⏳ ${left}`; left--; later(tick, 1000); };
+    tick();
+  }
+  function ask(q) {
+    const opts = q.kind === 'build'
+      ? `<div class="slots">${q.parts.map(() => '<div class="slot"></div>').join('')}</div><div class="opts">${q.btns.map(s => `<button class="opt wide">${s}</button>`).join('')}</div>`
+      : `<div class="opts ${q.layout === 'grid' ? 'grid' : ''}" style="${q.cols ? `--cols:${q.cols}` : ''}">${q.options.map(o => `<button class="opt ${o.cls || ''}">${o.label}</button>`).join('')}</div>`;
+    shell(`<div class="prompt"><button class="speak" aria-label="Ouvir de novo">🔊</button><span>${q.prompt}</span></div><div class="visual">${q.visual || ''}</div>${opts}<div><div class="hint" id="hint" hidden></div></div>`);
+    $('.speak').onclick = () => say(q.say || q.prompt);
+    say(q.say || q.prompt);
+    if (q.kind === 'build') return bindBuild(q);
+    $$('.opt', app).forEach((b, i) => b.onclick = () => {
+      if (locked || b.disabled) return;
+      if (q.options[i].v === q.answer) right(b); else { b.classList.add('no'); b.disabled = true; wrong(q); }
+    });
+  }
+  function bindBuild(q) {
+    let k = 0; const slots = $$('.slot');
+    $$('.opt', app).forEach(b => b.onclick = () => {
+      if (locked || b.disabled) return;
+      if (b.textContent === q.parts[k]) {
+        slots[k].textContent = q.parts[k]; slots[k].classList.add('f'); b.disabled = true; b.classList.add('ok'); k++; sfx.tap();
+        if (k === q.parts.length) { right(null); later(() => say(q.parts.join('').toLowerCase()), 300); }
+      } else { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); wrong(q); }
+    });
+  }
+  function right(b) {
+    locked = true; if (b) b.classList.add('ok'); sfx.ok();
+    if (!tried) { first++; addStars(1); popStar(b); }
+    later(() => { round++; next(); }, 1100);
+  }
+  function wrong(q) {
+    tried = true; sfx.no();
+    const h = $('#hint'); h.hidden = false; h.textContent = '💡 ' + (q.hint || 'Tente de novo!');
+    say('Quase! Tente de novo.');
+  }
+  next();
+}
+
+/* ---------- jogo: alfabeto ---------- */
+function gameAlfabeto(ctx) {
+  const map = Object.fromEntries(L_BASE.map(([l, w, e]) => [l, { w, e }]));
+  const count = () => ALPHA.filter(l => S.visited[l]).length;
+  app.innerHTML = topbar(ctx.act.name, '#/cat/letras', ctx.cat.color) + `<main class="screen play">
+    <div class="showcase" id="show"><div><div class="bounce">${mascot(80)}</div></div><div class="prompt" style="margin:0">Toque em uma letra!</div></div>
+    <div class="letters">${ALPHA.map(l => `<button class="lt ${S.visited[l] ? 'seen' : ''}" data-l="${l}">${l}</button>`).join('')}</div>
+    <p class="count" id="cnt">Você conheceu ${count()} de 26 letras</p></main>`;
+  say('Toque em uma letra para conhecer!');
+  $$('.lt').forEach(b => b.onclick = () => {
+    const l = b.dataset.l, it = map[l], isNew = !S.visited[l];
+    S.visited[l] = 1; save(); b.classList.add('seen'); sfx.tap();
+    $('#show').innerHTML = `<div class="L">${l}<small>${l.toLowerCase()}</small></div><div class="center"><div class="big-emoji" style="font-size:80px">${it.e}</div><div class="word" style="font-size:28px"><span style="color:var(--orange)">${it.w[0]}</span>${it.w.slice(1)}</div></div>`;
+    say(`${l}... ${l} de ${it.w.toLowerCase()}`);
+    const n = count(); $('#cnt').textContent = `Você conheceu ${n} de 26 letras`;
+    if (isNew && n === 26 && !S.medals[ctx.act.id]) { ctx.reward(5, 5); sfx.win(); confetti(70); toast('🏅 Nova medalha: Alfabeto Interativo!', 3500); }
+  });
+}
+
+/* ---------- jogo: encontre os pares ---------- */
+function gamePares(ctx) {
+  const pairs = ctx.lvl === 1 ? 4 : ctx.lvl === 2 ? 6 : 8;
+  const cards = shuffle([...sample(ANIMALS, pairs)].flatMap(x => [x, x]));
+  let open = [], moves = 0, done = 0, lock = false;
+  app.innerHTML = topbar(ctx.act.name, '#/cat/memoria', ctx.cat.color) + `<main class="screen play">
+    <div class="prompt"><button class="speak" aria-label="Ouvir">🔊</button><span>Encontre os pares iguais!</span></div>
+    <div class="mem">${cards.map((e, i) => `<button class="card" data-i="${i}" aria-label="Carta"><span class="in"><span class="f">?</span><span class="b">${e}</span></span></button>`).join('')}</div>
+    <p class="count" id="mv">Jogadas: 0</p></main>`;
+  $('.speak').onclick = () => say('Encontre os pares de figuras iguais!');
+  say('Encontre os pares de figuras iguais!');
+  $$('.card').forEach(c => c.onclick = () => {
+    if (lock || c.classList.contains('open') || c.classList.contains('done')) return;
+    c.classList.add('open'); sfx.tap(); open.push(c);
+    if (open.length < 2) return;
+    moves++; $('#mv').textContent = 'Jogadas: ' + moves;
+    const [a, b] = open; open = [];
+    if (cards[a.dataset.i] === cards[b.dataset.i]) {
+      a.classList.add('done'); b.classList.add('done'); done++; later(sfx.ok, 250);
+      if (done === pairs) { const st = moves <= pairs * 1.6 ? 5 : moves <= pairs * 2.3 ? 4 : 3; later(() => ctx.complete(st, 5), 900); }
+    } else { lock = true; later(() => { a.classList.remove('open'); b.classList.remove('open'); lock = false; }, 950); }
+  });
+}
+
+/* ---------- jogo: quebra-cabeça deslizante ---------- */
+function gameQuebra(ctx) {
+  const goal = [1, 2, 3, 4, 5, 6, 7, 8, 0], hue = n => ['#2F6FE4', '#FF7A2B', '#22A863', '#E09A00', '#EE4F82', '#6C4BD8', '#17A2B8', '#D94848'][n - 1];
+  const nb = i => { const r = Math.floor(i / 3), c = i % 3, o = []; if (r > 0) o.push(i - 3); if (r < 2) o.push(i + 3); if (c > 0) o.push(i - 1); if (c < 2) o.push(i + 1); return o; };
+  const mix = ctx.lvl === 1 ? 8 : ctx.lvl === 2 ? 20 : 50;
+  let b, e, moves;
+  function scramble() {
+    do { b = [...goal]; e = 8; let prev = -1; for (let i = 0; i < mix; i++) { const t = pick(nb(e).filter(x => x !== prev)); [b[e], b[t]] = [b[t], b[e]]; prev = e; e = t; } } while (b.join() === goal.join());
+    moves = 0; draw();
+  }
+  function draw() {
+    $('#puz').innerHTML = b.map((n, i) => n ? `<button class="tile" data-i="${i}" style="background:${hue(n)}">${n}</button>` : '<span class="tile empty"></span>').join('');
+    $('#mv').textContent = 'Movimentos: ' + moves;
+    $$('#puz .tile[data-i]').forEach(t => t.onclick = () => {
+      const i = +t.dataset.i; if (!nb(e).includes(i)) { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); return; }
+      [b[e], b[i]] = [b[i], b[e]]; e = i; moves++; sfx.tap(); draw();
+      if (b.join() === goal.join()) { const st = moves <= mix * 1.5 ? 5 : moves <= mix * 3 ? 4 : 3; later(() => ctx.complete(st, 5), 600); }
+    });
+  }
+  app.innerHTML = topbar(ctx.act.name, '#/cat/desafios', ctx.cat.color) + `<main class="screen play">
+    <div class="prompt"><button class="speak" aria-label="Ouvir">🔊</button><span>Coloque os números em ordem!</span></div>
+    <p class="muted">Toque numa peça ao lado do espaço vazio para movê-la. Objetivo: <span class="goal">${goal.map(n => n ? `<i style="background:${hue(n)}">${n}</i>` : '<i></i>').join('')}</span></p>
+    <div class="puz" id="puz"></div><p class="count" id="mv"></p>
+    <div class="row"><button class="btn w sm" id="re">🔄 Embaralhar de novo</button></div></main>`;
+  $('.speak').onclick = () => say('Coloque os números em ordem, de 1 a 8!');
+  say('Coloque os números em ordem, de 1 a 8!');
+  $('#re').onclick = scramble;
+  scramble();
+}
+
+/* ---------- jogo: desenho livre ---------- */
+function gameDesenho(ctx) {
+  let color = PALETTE[4], size = 10, erase = false, strokes = 0, drawing = false, last = null;
+  app.innerHTML = topbar(ctx.act.name, '#/cat/arte', ctx.cat.color) + `<main class="screen play">
+    <div class="palette">${PALETTE.map((c, i) => `<button class="pc ${i === 4 ? 'sel' : ''}" data-c="${c}" style="background:${c}" aria-label="Cor"></button>`).join('')}</div>
+    <div class="tools"><button class="tool" data-s="5">Fino</button><button class="tool sel" data-s="10">Médio</button><button class="tool" data-s="22">Grosso</button><button class="tool" id="er">🧽 Borracha</button><button class="tool" id="cl">🗑️ Limpar</button><button class="tool" id="sv">💾 Salvar</button></div>
+    <div class="drawwrap"><canvas id="cv"></canvas></div>
+    <div class="row"><button class="btn g" id="fin">Terminei! ✅</button></div></main>`;
+  say('Desenhe o que quiser!');
+  const cv = $('#cv'), wrap = $('.drawwrap'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = wrap.clientWidth, H = Math.round(Math.min(window.innerHeight * .55, 560));
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.scale(dpr, dpr); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
+  const pos = ev => { const r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+  cv.addEventListener('pointerdown', ev => { ev.preventDefault(); drawing = true; cv.setPointerCapture(ev.pointerId); last = pos(ev); g.beginPath(); g.fillStyle = erase ? '#fff' : color; g.arc(last.x, last.y, size / 2, 0, Math.PI * 2); g.fill(); strokes++; });
+  cv.addEventListener('pointermove', ev => { if (!drawing) return; const p = pos(ev); g.strokeStyle = erase ? '#fff' : color; g.lineWidth = erase ? size * 2 : size; g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); last = p; });
+  const stop = () => { drawing = false; };
+  cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+  $$('.pc').forEach(b => b.onclick = () => { color = b.dataset.c; erase = false; $$('.pc').forEach(x => x.classList.toggle('sel', x === b)); $('#er').classList.remove('sel'); sfx.tap(); });
+  $$('.tool[data-s]').forEach(b => b.onclick = () => { size = +b.dataset.s; $$('.tool[data-s]').forEach(x => x.classList.toggle('sel', x === b)); sfx.tap(); });
+  $('#er').onclick = () => { erase = !erase; $('#er').classList.toggle('sel', erase); sfx.tap(); };
+  $('#cl').onclick = () => { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); strokes = 0; sfx.tap(); };
+  $('#sv').onclick = () => { const a = document.createElement('a'); a.download = 'meu-desenho-pequenos-genios.png'; a.href = cv.toDataURL('image/png'); a.click(); toast('Desenho salvo! 🖼️'); };
+  $('#fin').onclick = () => { if (strokes < 3) { toast('Desenhe mais um pouquinho! 🖍️'); return; } ctx.complete(5, 5); };
+}
+
+/* ---------- jogo: livro de colorir ---------- */
+function gameColorir(ctx) {
+  app.innerHTML = topbar(ctx.act.name, '#/cat/arte', ctx.cat.color) + `<main class="screen play">
+    <div class="prompt"><span>Escolha um desenho para pintar</span></div>
+    <div class="acts">${PAGES.map(p => `<button class="act" data-p="${p.id}" style="border:0"><div class="ic">${p.e}</div><h3>${p.n}</h3></button>`).join('')}</div></main>`;
+  say('Escolha um desenho para pintar!');
+  $$('[data-p]').forEach(b => b.onclick = () => paint(PAGES.find(p => p.id === b.dataset.p)));
+  function paint(p) {
+    let color = PALETTE[0];
+    app.innerHTML = topbar(ctx.act.name + ': ' + p.n, '#/cat/arte', ctx.cat.color) + `<main class="screen play">
+      <div class="palette">${PALETTE.map((c, i) => `<button class="pc ${i ? '' : 'sel'}" data-c="${c}" style="background:${c}" aria-label="Cor"></button>`).join('')}</div>
+      <svg class="color-svg" viewBox="0 0 300 300"><g fill="#fff" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round">${p.svg}</g></svg>
+      <div class="row"><button class="btn w sm" id="other">🖼️ Outro desenho</button><button class="btn g" id="fin">Terminei! ✅</button></div></main>`;
+    say('Escolha uma cor e toque no desenho para pintar!');
+    $$('.pc').forEach(b => b.onclick = () => { color = b.dataset.c; $$('.pc').forEach(x => x.classList.toggle('sel', x === b)); sfx.tap(); });
+    $$('.rg').forEach(r => r.addEventListener('click', () => { r.setAttribute('fill', color); r.dataset.c = 1; sfx.tap(); }));
+    $('#other').onclick = () => gameColorir(ctx);
+    $('#fin').onclick = () => { const all = $$('.rg').length, done = $$('.rg[data-c]').length; if (done < all * .6) { toast('Pinte mais algumas partes! 🎨'); return; } ctx.complete(5, 5); };
+  }
+}
+
+/* =========================================================
+   CONQUISTAS
+   ========================================================= */
+function renderAch() {
+  const t = titleFor(S.stars), pct = t.next ? Math.round((S.stars - t.from) / (t.next[0] - t.from) * 100) : 100;
+  const medals = Object.keys(S.medals).length;
+  app.innerHTML = topbar('Minhas Conquistas', '#/', '#6C4BD8') + `<main class="screen">
+    <div class="panel center"><div class="bounce">${mascot(90)}</div><h2 style="margin:6px 0 2px">${t.name}</h2>
+      <p class="muted" style="margin:0 0 8px">⭐ ${S.stars} estrelas · 🏅 ${medals} de ${ACTS.length} medalhas</p>
+      <div class="bar dark"><i style="width:${pct}%"></i></div>
+      <p class="muted">${t.next ? `Faltam ${t.next[0] - S.stars} estrelas para virar <b>${t.next[1]}</b>!` : 'Você chegou ao título máximo! 🎉'}</p></div>
+    ${CATS.map(c => `<div class="sec">${c.emoji} ${c.name}</div><div class="medals">${ACTS.filter(a => a.cat === c.id).map(a => `<a class="md ${S.medals[a.id] ? '' : 'lock'}" href="#/play/${a.id}"><b>${S.medals[a.id] ? '🏅' : a.emoji}</b>${a.name}</a>`).join('')}</div>`).join('')}
+    <p class="muted center" style="margin-top:18px">Ganhe uma medalha acertando de primeira pelo menos 4 de 5 perguntas.</p></main>`;
+}
+
+/* =========================================================
+   TEMPO DE USO
+   ========================================================= */
+function usageToday() { if (S.usage.date !== today()) { S.usage = { date: today(), sec: 0, extra: 0 }; save(); } return S.usage; }
+function limitReached() { const u = usageToday(); return S.settings.limit > 0 && u.sec >= (S.settings.limit + u.extra) * 60; }
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || !S.child || location.hash.startsWith('#/pais')) return;
+  const u = usageToday(); u.sec += 10; save();
+  if (limitReached() && !onLimit) route();
+}, 10000);
+let onLimit = false;
+function renderLimit() {
+  onLimit = true;
+  app.innerHTML = topbar('Hora de descansar', null, '#6C4BD8') + `<main class="screen center"><div style="margin-top:20px">${mascot(150, 'sleep')}</div>
+    <h2 style="font-size:28px">Hora de descansar! 😴</h2><p class="muted" style="font-size:17px">O tempo de hoje acabou. Que tal brincar lá fora, ler um livro ou desenhar no papel?<br>Amanhã tem mais aventura!</p>
+    <div class="row"><a class="btn w sm" href="#/pais">👨‍👩‍👧 Área dos pais</a></div></main>`;
+  say('Hora de descansar! Amanhã tem mais aventura.');
+}
+
+/* =========================================================
+   ÁREA DOS PAIS
+   ========================================================= */
+let gateMode = null, gateReset = false;
+function renderParents(tab) {
+  if (!parentOk) return renderGate();
+  const tabs = [['progresso', '📊 Progresso'], ['perfil', '🧒 Perfil'], ['config', '⚙️ Configurações'], ['privacidade', '🔒 Privacidade']];
+  if (ACC.admin) tabs.push(['admin', '🛠️ Admin']);
+  app.innerHTML = topbar('Área dos pais', '#/', '#1B2A4A') + `<main class="screen"><div class="tabs">${tabs.map(([id, n]) => `<a class="tab ${id === tab ? 'sel' : ''}" href="#/pais/${id}">${n}</a>`).join('')}</div><div id="pane"></div></main>`;
+  const pane = $('#pane');
+  if (tab === 'perfil') return paneProfile(pane);
+  if (tab === 'config') return paneConfig(pane);
+  if (tab === 'privacidade') return panePrivacy(pane);
+  if (tab === 'admin' && ACC.admin) return paneAdmin(pane);
+  return paneProgress(pane);
+}
+function renderGate() {
+  if (!S.pin || gateReset) return gateMode === 'create' || gateMode === 'confirm' ? pinPad() : mathGate();
+  gateMode = 'pin'; pinPad();
+}
+function mathGate() {
+  const a = rand(6, 9), b = rand(6, 9);
+  app.innerHTML = topbar('Área dos pais', '#/', '#1B2A4A') + `<main class="screen"><div class="panel center">
+    <div style="font-size:48px">👨‍👩‍👧</div><h2>Só para adultos</h2><p class="muted">Responda para continuar:</p>
+    <div class="eq">${a} × ${b} = </div><input class="inp center" id="ans" inputmode="numeric" maxlength="3" style="max-width:160px;margin:8px auto;display:block">
+    <button class="btn full" id="ok" style="margin-top:10px">Continuar</button></div></main>`;
+  const ok = () => { if (+$('#ans').value === a * b) { gateMode = 'create'; pinPad(); } else { toast('Resposta incorreta'); $('#ans').value = ''; } };
+  $('#ok').onclick = ok; $('#ans').onkeydown = e => { if (e.key === 'Enter') ok(); };
+}
+let firstPin = '';
+function pinPad() {
+  let buf = '';
+  const title = gateMode === 'create' ? 'Crie um PIN de 4 números' : gateMode === 'confirm' ? 'Digite o PIN de novo' : 'Digite o PIN dos pais';
+  app.innerHTML = topbar('Área dos pais', '#/', '#1B2A4A') + `<main class="screen center"><div class="panel center">
+    <div style="font-size:44px">🔒</div><h2>${title}</h2>${gateMode === 'create' ? '<p class="muted">Ele protege esta área. Não conte para a criança 😉</p>' : ''}
+    <div class="pin" id="pin">${'<i></i>'.repeat(4)}</div>
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button class="key" data-k="${k}">${k}</button>`).join('')}</div>
+    ${gateMode === 'pin' ? '<p><button class="btn w sm" id="forgot">Esqueci o PIN</button></p>' : ''}</div></main>`;
+  const dotsUpd = () => $$('#pin i').forEach((d, i) => d.classList.toggle('f', i < buf.length));
+  $$('.key').forEach(k => k.onclick = () => {
+    const v = k.dataset.k; sfx.tap();
+    if (v === '⌫') buf = buf.slice(0, -1); else if (buf.length < 4) buf += v;
+    dotsUpd();
+    if (buf.length === 4) later(() => submit(buf), 150);
+  });
+  const f = $('#forgot'); if (f) f.onclick = () => { gateReset = true; gateMode = null; mathGate(); };
+  function submit(v) {
+    if (gateMode === 'create') { firstPin = v; gateMode = 'confirm'; return pinPad(); }
+    if (gateMode === 'confirm') {
+      if (v !== firstPin) { toast('Os PINs não são iguais. Vamos de novo.'); gateMode = 'create'; return pinPad(); }
+      S.pin = v; save(); gateReset = false; gateMode = null; parentOk = true; toast('PIN criado ✅'); return route();
+    }
+    if (v === S.pin) { parentOk = true; gateMode = null; return route(); }
+    const p = $('#pin'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); sfx.no(); buf = ''; dotsUpd();
+  }
+}
+function fmtDate(t) { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function paneProgress(p) {
+  const all = Object.values(S.stats), plays = all.reduce((s, x) => s + x.plays, 0), cor = all.reduce((s, x) => s + x.correct, 0), tot = all.reduce((s, x) => s + x.total, 0);
+  const u = usageToday();
+  p.innerHTML = `<div class="stats"><div class="stat"><b>${plays}</b><span>Atividades feitas</span></div><div class="stat"><b>${tot ? Math.round(cor / tot * 100) : 0}%</b><span>Acertos de primeira</span></div><div class="stat"><b>${Math.round(u.sec / 60)} min</b><span>Tempo hoje</span></div></div>
+    <div class="panel"><h2>Por área</h2><table><tr><th>Área</th><th>Feitas</th><th>Acertos</th><th>Medalhas</th></tr>${CATS.map(c => {
+      const acts = ACTS.filter(a => a.cat === c.id), st = acts.map(a => S.stats[a.id]).filter(Boolean), pl = st.reduce((s, x) => s + x.plays, 0), co = st.reduce((s, x) => s + x.correct, 0), to = st.reduce((s, x) => s + x.total, 0);
+      return `<tr><td>${c.emoji} ${c.name}</td><td>${pl}</td><td>${to ? Math.round(co / to * 100) + '%' : '–'}</td><td>${acts.filter(a => S.medals[a.id]).length}/${acts.length}</td></tr>`;
+    }).join('')}</table></div>
+    <div class="panel"><h2>Últimas atividades</h2>${S.history.length ? `<table><tr><th>Quando</th><th>Atividade</th><th>Resultado</th></tr>${S.history.slice(0, 20).map(h => { const a = ACTS.find(x => x.id === h.a); return `<tr><td>${fmtDate(h.d)}</td><td>${a ? a.emoji + ' ' + a.name : h.a}</td><td>${a && a.noLevel ? 'Concluída' : '⭐ ' + h.c + '/' + h.t}</td></tr>`; }).join('')}</table>` : '<p class="muted">Ainda não há atividades. Assim que a criança jogar, elas aparecem aqui.</p>'}</div>
+    <p class="muted">O acompanhamento mostra as atividades realizadas e os acertos de primeira. Ele não é uma avaliação pedagógica nem um diagnóstico.</p>`;
+}
+function paneProfile(p) {
+  let age = S.child.age, av = S.child.avatar;
+  p.innerHTML = `<div class="panel"><h2>Perfil da criança</h2>
+    <label class="field"><span>Nome ou apelido (opcional)</span><input class="inp" id="nm" maxlength="20" value="${esc(S.child.name)}"></label>
+    <div class="field"><span>Idade (define a dificuldade inicial)</span><div class="chips" id="ages">${[4, 5, 6, 7, 8].map(a => `<button class="chip ${a === age ? 'sel' : ''}" data-age="${a}">${a} anos</button>`).join('')}</div></div>
+    <div class="field"><span>Amiguinho</span><div class="chips" id="avs">${AVATARS.map(a => `<button class="chip ${a === av ? 'sel' : ''}" data-av="${a}">${a}</button>`).join('')}</div></div>
+    <button class="btn g full" id="sv">Salvar</button></div>
+    <p class="muted">Dica: o app também sobe o nível de cada atividade sozinho quando a criança acerta tudo de primeira.</p>`;
+  $$('#ages .chip').forEach(b => b.onclick = () => { age = +b.dataset.age; $$('#ages .chip').forEach(x => x.classList.toggle('sel', x === b)); });
+  $$('#avs .chip').forEach(b => b.onclick = () => { av = b.dataset.av; $$('#avs .chip').forEach(x => x.classList.toggle('sel', x === b)); });
+  $('#sv').onclick = () => { S.child = { name: $('#nm').value.trim().slice(0, 20), age, avatar: av }; save(); toast('Perfil salvo ✅'); };
+}
+function paneConfig(p) {
+  const lim = S.settings.limit;
+  p.innerHTML = `<div class="panel"><h2>Sons e voz</h2>
+      <label class="switch">🔔 Sons de acerto e erro <input type="checkbox" id="snd" ${S.settings.sound ? 'checked' : ''}></label>
+      <label class="switch">🗣️ Voz que lê as perguntas <input type="checkbox" id="vc" ${S.settings.voice ? 'checked' : ''}></label></div>
+    <div class="panel"><h2>Limite de tempo por dia</h2><div class="chips" id="lim">${[0, 15, 30, 45, 60, 90].map(m => `<button class="chip ${m === lim ? 'sel' : ''}" data-m="${m}">${m ? m + ' min' : 'Sem limite'}</button>`).join('')}</div>
+      <p class="muted">Hoje: ${Math.round(usageToday().sec / 60)} min de uso.</p>${lim ? '<button class="btn w sm" id="more">⏱️ Liberar mais 15 minutos hoje</button>' : ''}</div>
+    <div class="panel"><h2>Instalar no celular ou tablet</h2><p class="muted"><b>Android (Chrome):</b> toque no menu ⋮ e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.<br><b>iPhone e iPad (Safari):</b> toque em Compartilhar <b>⬆️</b> e escolha <b>Adicionar à Tela de Início</b>.<br>Depois de instalado, o app abre mesmo sem internet.</p></div>
+    ${CLOUD && ACC.user ? `<div class="panel"><h2>Conta</h2><p class="muted" style="margin-top:0">Conectado como <b>${esc(ACC.user.email)}</b>${ACC.offline ? ' (sem internet agora)' : ''}. Acesso vitalício ✅</p><button class="btn w sm" id="logout">🚪 Sair da conta neste aparelho</button></div>` : ''}
+    <div class="panel"><h2>Segurança</h2><div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn w sm" id="pin">🔒 Trocar PIN</button><button class="btn r sm" id="reset">🗑️ Apagar progresso</button></div></div>`;
+  const lo = $('#logout'); if (lo) lo.onclick = () => { if (confirm('Sair da conta neste aparelho? Para entrar de novo, use o e-mail e a senha.')) signOut(); };
+  $('#snd').onchange = e => { S.settings.sound = e.target.checked; save(); };
+  $('#vc').onchange = e => { S.settings.voice = e.target.checked; save(); };
+  $$('#lim .chip').forEach(b => b.onclick = () => { S.settings.limit = +b.dataset.m; save(); paneConfig(p); toast('Limite salvo ✅'); });
+  const more = $('#more'); if (more) more.onclick = () => { usageToday().extra += 15; save(); toast('Mais 15 minutos liberados hoje ✅'); };
+  $('#pin').onclick = () => { parentOk = false; gateMode = 'create'; gateReset = true; pinPad(); };
+  $('#reset').onclick = () => {
+    if (!confirm('Apagar estrelas, medalhas, níveis e histórico? O perfil e o PIN continuam. Isso não pode ser desfeito.')) return;
+    Object.assign(S, { stars: 0, medals: {}, levels: {}, stats: {}, history: [], visited: {} }); save(); toast('Progresso apagado'); paneConfig(p);
+  };
+}
+async function paneAdmin(p) {
+  p.innerHTML = `<div class="panel"><h2>Dar acesso manualmente</h2><p class="muted" style="margin-top:0">Para liberar quem pagou por fora ou teve problema na compra. Vale para o e-mail que a pessoa usa (ou vai usar) para entrar no app.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="gm" type="email" placeholder="email@cliente.com" style="flex:1;min-width:200px"><button class="btn g sm" id="gv">✅ Liberar</button></div></div>
+    <div class="panel"><h2>Compras e acessos</h2><div id="lst"><p class="muted">Carregando...</p></div></div>`;
+  const set = async (email, ativo) => {
+    const { error } = await SB.from('compras_pequenos_genios').upsert({ email, ativo, status: ativo ? 'manual' : 'bloqueado', atualizado_em: new Date().toISOString() }, { onConflict: 'email' });
+    if (error) { toast('Não foi possível salvar: ' + error.message); return; }
+    toast(ativo ? 'Acesso liberado ✅' : 'Acesso bloqueado'); paneAdmin(p);
+  };
+  $('#gv').onclick = () => { const e = $('#gm').value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return toast('Digite um e-mail válido'); set(e, true); };
+  const { data, error } = await SB.from('compras_pequenos_genios').select('*').order('atualizado_em', { ascending: false }).limit(500);
+  const lst = $('#lst'); if (!lst) return;
+  if (error) { lst.innerHTML = `<p class="muted">Erro ao carregar: ${esc(error.message)}</p>`; return; }
+  const n = data.filter(r => r.ativo).length;
+  lst.innerHTML = !data.length ? '<p class="muted">Nenhuma compra ainda. Quando a Greenn aprovar uma venda, ela aparece aqui.</p>'
+    : `<p class="muted" style="margin-top:0">${n} com acesso liberado · ${data.length} no total</p><table><tr><th>E-mail</th><th>Situação</th><th></th></tr>${data.map(r => `<tr><td style="word-break:break-all">${esc(r.email)}<br><span class="muted">${fmtDate(r.atualizado_em)} · ${esc(r.status || '')}</span></td><td>${r.ativo ? '✅ Liberado' : '⛔ Bloqueado'}</td><td><button class="btn ${r.ativo ? 'w' : 'g'} sm" data-e="${esc(r.email)}" data-a="${r.ativo ? 0 : 1}">${r.ativo ? 'Bloquear' : 'Liberar'}</button></td></tr>`).join('')}</table>`;
+  $$('[data-e]', lst).forEach(b => b.onclick = () => { const a = b.dataset.a === '1'; if (!a && !confirm('Bloquear o acesso de ' + b.dataset.e + '?')) return; set(b.dataset.e, a); });
+}
+function panePrivacy(p) {
+  p.innerHTML = `<div class="panel"><h2>Privacidade e segurança da criança</h2>
+    <p>✅ <b>Os dados da criança ficam neste aparelho.</b> Nome (opcional), idade, estrelas e histórico são salvos só no navegador deste celular, tablet ou computador. O app não envia esses dados para nenhum servidor.</p>
+    <p>🔑 <b>Conta dos pais:</b> para o login, o servidor guarda apenas o e-mail do responsável, a senha (criptografada) e a situação da compra. Nenhum dado da criança vai para o servidor.</p>
+    <p>✅ <b>Sem anúncios, sem chat e sem redes sociais.</b> A criança não conversa nem tem contato com outras pessoas.</p>
+    <p>✅ <b>Não pedimos</b> localização, fotos, câmera, microfone, telefone ou documentos.</p>
+    <p>🔊 A leitura em voz alta usa o leitor de voz do próprio aparelho. Em alguns navegadores esse leitor funciona pela internet. Ele lê apenas as frases das atividades, nunca o nome da criança.</p>
+    <p>🗑️ Para apagar tudo: em Configurações, toque em <b>Apagar progresso</b>, ou limpe os dados do navegador.</p>
+    <p>📚 As atividades foram organizadas tendo como referência habilidades de Educação Infantil e dos anos iniciais (BNCC). O app é um apoio para brincar e aprender e não substitui a escola nem profissionais.</p>
+    <p class="muted">Pequenos Gênios · versão ${VERSION}</p></div>`;
+}
+
+/* ---------- iniciar ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+boot();
+</script>
+</body>
+</html>
